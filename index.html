@@ -1200,6 +1200,38 @@
       return `${y}-${m}-${day}`;
     }
 
+    function toKrDateStr(raw) {
+      if (!raw) return "";
+      const str = String(raw).trim();
+      if (/^\d{4}-\d{2}-\d{2}$/.test(str)) return str;
+      const d = new Date(str);
+      if (isNaN(d.getTime())) return "";
+      try {
+        const parts = new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(d);
+        const p = {};
+        parts.forEach(x => { p[x.type] = x.value; });
+        return `${p.year}-${p.month}-${p.day}`;
+      } catch (e) {
+        const k = new Date(d.getTime() + 9 * 60 * 60 * 1000);
+        return `${k.getUTCFullYear()}-${String(k.getUTCMonth() + 1).padStart(2, "0")}-${String(k.getUTCDate()).padStart(2, "0")}`;
+      }
+    }
+
+    function mapServerStore(s) {
+      return {
+        id: String(s.id),
+        cat: s.cat || "",
+        name: s.name || "",
+        benefit: s.benefit || "",
+        expiry: s.expiry || "",
+        addr: s.addr || "",
+        limit: Number(s.quota || 0),
+        issued: Number(s.issued || 0),
+        createdDate: toKrDateStr(s.regDate),
+        isServer: true
+      };
+    }
+
     const SAMPLE_STORES = [
       { id: "sample_1", cat: "카페·디저트", name: "가좌후문 카페 (샘플)", benefit: "아메리카노 전 메뉴 500원 할인", addr: "경남 진주시 가좌길 82 (경상대 후문)", expiry: "발급일로부터 30일", isTodayDemo: true, isSample: true },
       { id: "sample_2", cat: "식당·야식", name: "가좌길 돈까스·덮밥 (샘플)", benefit: "식사 주문 시 탄산음료 1캔 무료", addr: "경남 진주시 진주대로 501 (정문)", expiry: "발급일로부터 7일", limit: 10, isSample: true },
@@ -1239,10 +1271,15 @@
 
     function getAllStores() {
       const custom = getCustomStores().sort((a, b) => (b.ts || 0) - (a.ts || 0));
-      const server = Array.isArray(window.__SERVER_STORES__) ? window.__SERVER_STORES__ : [];
-      const seenIds = new Set(server.map(s => s.id));
-      const localOnly = custom.filter(s => !seenIds.has(s.id));
-      return [...server, ...localOnly, ...SAMPLE_STORES];
+      const server = (Array.isArray(window.__SERVER_STORES__) ? window.__SERVER_STORES__ : []).map(mapServerStore);
+      const seen = new Set();
+      const merged = [];
+      for (const s of [...server, ...custom, ...SAMPLE_STORES]) {
+        if (!s || !s.id || seen.has(s.id)) continue;
+        seen.add(s.id);
+        merged.push(s);
+      }
+      return merged;
     }
 
     function renderCoupons() {
@@ -1264,7 +1301,8 @@
       container.innerHTML = filtered.map(s => {
         const claimed = isClaimed(s.id);
         const usedAt = getUsedTime(s.id);
-        const issuedCnt = parseInt(localStorage.getItem("gajwa_cnt_" + s.id) || "0", 10);
+        const localCnt = parseInt(localStorage.getItem("gajwa_cnt_" + s.id) || "0", 10);
+        const issuedCnt = s.isServer ? Math.max(Number(s.issued || 0), localCnt) : localCnt;
         const limitNum = s.limit ? parseInt(s.limit, 10) : 0;
         const remain = limitNum > 0 ? Math.max(0, limitNum - issuedCnt) : null;
         const isSoldOut = limitNum > 0 && remain === 0 && !claimed;
@@ -1334,7 +1372,7 @@
     }
 
     function openClaim(storeId) {
-      const all = [...getCustomStores(), ...SAMPLE_STORES];
+      const all = getAllStores();
       const store = all.find(s => s.id === storeId);
       if (!store) return;
       activeStoreId = storeId;
@@ -1374,7 +1412,9 @@
         return;
       }
 
-      if ((window.COUPON_API_URL || "").trim()) {
+      const verifyStore = getAllStores().find(s => s.id === activeStoreId);
+      const useServerVerify = !!(window.COUPON_API_URL || "").trim() && !(verifyStore && verifyStore.isSample);
+      if (useServerVerify) {
         const res = await postToServer({
           action: "verifyPin",
           storeId: activeStoreId,
@@ -1387,9 +1427,7 @@
         }
         localStorage.setItem("gajwa_used_" + activeStoreId, res.usedAt || "사용완료");
       } else {
-        const all = getAllStores();
-        const store = all.find(s => s.id === activeStoreId);
-        const expectedPin = (store && store.pin) ? store.pin : "1234";
+        const expectedPin = (verifyStore && verifyStore.pin) ? verifyStore.pin : "1234";
         if (pin !== expectedPin) {
           err.textContent = "매장 확인 코드 4자리가 일치하지 않습니다.";
           return;
@@ -1425,7 +1463,10 @@
       }
 
       let code = "SM-" + String(Math.floor(1000 + Math.random() * 9000));
-      if ((window.COUPON_API_URL || "").trim()) {
+      const claimStore = getAllStores().find(s => s.id === activeStoreId);
+      const useServerIssue = !!(window.COUPON_API_URL || "").trim() && !(claimStore && claimStore.isSample);
+      let duplicateIssue = false;
+      if (useServerIssue) {
         const res = await postToServer({
           action: "issueCoupon",
           storeId: activeStoreId,
@@ -1438,12 +1479,15 @@
           return;
         }
         code = res.code;
+        duplicateIssue = !!res.duplicate;
         if (res.used && res.usedAt) localStorage.setItem("gajwa_used_" + activeStoreId, res.usedAt);
       }
 
       localStorage.setItem("gajwa_claim_" + activeStoreId, code);
-      const prevCnt = parseInt(localStorage.getItem("gajwa_cnt_" + activeStoreId) || "0", 10);
-      localStorage.setItem("gajwa_cnt_" + activeStoreId, String(prevCnt + 1));
+      if (!duplicateIssue) {
+        const prevCnt = parseInt(localStorage.getItem("gajwa_cnt_" + activeStoreId) || "0", 10);
+        localStorage.setItem("gajwa_cnt_" + activeStoreId, String(prevCnt + 1));
+      }
       const leadId = "gajwa_lead_stu_" + Date.now();
       localStorage.setItem(leadId, JSON.stringify({
         type: "학생",
@@ -1461,6 +1505,7 @@
       renderStamps(activeStoreId);
       renderCoupons();
       renderDb();
+      if (useServerIssue) syncFromServer();
     });
 
     let pendingOwnerPhoto = "";
@@ -1517,7 +1562,7 @@
 
       const normPhone = phone.replace(/[^0-9]/g, "");
       const normName = name.replace(/\s+/g, "").toLowerCase();
-      const dup = getCustomStores().find(s =>
+      const dup = getAllStores().filter(s => !s.isSample).find(s =>
         (s.phoneNorm && s.phoneNorm === normPhone) ||
         (s.name && s.name.replace(/\s+/g, "").toLowerCase() === normName)
       );
@@ -1526,6 +1571,7 @@
         return;
       }
 
+      let serverStoreId = "";
       if ((window.COUPON_API_URL || "").trim()) {
         const res = await postToServer({
           action: "registerStore",
@@ -1538,10 +1584,11 @@
           err.textContent = (res && res.error) || "등록 중 오류가 발생했습니다.";
           return;
         }
-        syncFromServer();
+        serverStoreId = res.storeId || "";
+        await syncFromServer();
       }
 
-      const id = "owner_" + Date.now();
+      const id = serverStoreId || ("owner_" + Date.now());
       localStorage.setItem("gajwa_store_" + id, JSON.stringify({
         id, cat, name, benefit, addr, expiry, pin, limit,
         photo: pendingOwnerPhoto,
