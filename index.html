@@ -1,0 +1,1869 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>쿠폰의 정석 · 가좌동·경상대</title>
+  <style>
+    :root {
+      --ground: #FDE68A;
+      --card: #FFFFFF;
+      --fill: #F3F4F6;
+      --text: #111214;
+      --quiet: #6B7078;
+      --faint: #9AA0A8;
+      --key: #111214;
+      --on-key: #FFFFFF;
+      --green: #15803D;
+      --green-bg: #DCFCE7;
+      --amber: #B45309;
+      --amber-bg: #FEF3C7;
+      --red: #B91C1C;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ground: #101114;
+        --card: #1B1D22;
+        --fill: rgba(255, 255, 255, 0.08);
+        --text: #F4F5F7;
+        --quiet: #B6BAC4;
+        --faint: #7E8490;
+        --key: #F4F5F7;
+        --on-key: #111214;
+        --green: #4ADE80;
+        --green-bg: rgba(74, 222, 128, 0.16);
+        --amber: #FBBF24;
+        --amber-bg: rgba(251, 191, 36, 0.16);
+        --red: #F87171;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--ground);
+      color: var(--text);
+      font-family: Pretendard, system-ui, -apple-system, sans-serif;
+      font-variant-numeric: tabular-nums;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      -webkit-tap-highlight-color: transparent;
+      padding-bottom: calc(28px + env(safe-area-inset-bottom));
+    }
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 16px 16px 24px;
+    }
+    .ad-banner {
+      display: block;
+      text-decoration: none;
+      background: var(--banner-bg, linear-gradient(135deg, #0F1E3A 0%, #1B3668 100%));
+      color: #FFFFFF;
+      border-radius: 18px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 14px rgba(15, 30, 58, 0.14);
+      position: relative;
+    }
+    .ad-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .ad-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      color: #FACC15;
+    }
+    .ad-pill {
+      font-size: 10px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 2px 7px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+    }
+    .ad-title {
+      margin: 6px 0 0;
+      font-family: 'Do Hyeon', Pretendard, sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: #FFFFFF;
+      line-height: 1.25;
+    }
+    .ad-desc {
+      margin: 5px 0 0;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.84);
+      line-height: 1.4;
+    }
+    .sub {
+      margin: 6px 0 0;
+      font-size: 13px;
+      color: var(--quiet);
+      line-height: 1.45;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--fill);
+      padding: 4px;
+      border-radius: 14px;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--quiet);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      min-height: 44px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 120ms ease-out, opacity 120ms ease-out;
+      padding: 0 6px;
+    }
+    .tab-btn.active {
+      background: var(--card);
+      color: var(--text);
+    }
+    .tab-btn:active { transform: scale(0.97); }
+
+    .search-box {
+      position: relative;
+      margin-bottom: 12px;
+    }
+    .search-box svg {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--quiet);
+      pointer-events: none;
+    }
+    .search-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 14px 10px 40px;
+      border-radius: 999px;
+      border: 0;
+      background: var(--card);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      box-shadow: 0 2px 8px rgba(17, 18, 20, 0.06);
+    }
+    .search-input::placeholder { color: var(--faint); }
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      background: var(--card);
+      padding: 12px;
+      border-radius: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(17, 18, 20, 0.06);
+    }
+    .cat-item {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      padding: 8px 4px;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      transition: background 120ms ease;
+    }
+    .cat-item.active {
+      background: #0F1E3A;
+      color: #FACC15;
+    }
+    .cat-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--fill);
+      color: #0F1E3A;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cat-item.active .cat-icon {
+      background: rgba(250, 204, 21, 0.18);
+      color: #FACC15;
+    }
+
+    .list {
+      display: grid;
+      gap: 12px;
+    }
+    @media (min-width: 640px) {
+      .list.two-col {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    .card {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 18px;
+    }
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .card-mid {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .store-thumb {
+      width: 64px;
+      height: 64px;
+      border-radius: 12px;
+      background: var(--fill);
+      flex-shrink: 0;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--quiet);
+      font-size: 11px;
+      font-weight: 600;
+      text-align: center;
+    }
+    .store-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .store-info-right {
+      flex: 1;
+      min-width: 0;
+    }
+    .card-bottom-row {
+      display: flex;
+      align-items: stretch;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .card-bottom-row .benefit-pill {
+      flex: 1;
+      margin-top: 0;
+      display: flex;
+      align-items: center;
+      font-size: 14px;
+      padding: 10px 12px;
+    }
+    .card-bottom-row .btn {
+      width: auto;
+      min-width: 96px;
+      margin-top: 0;
+      padding: 0 12px;
+      font-size: 13px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .store-cat {
+      font-size: 12px;
+      color: var(--quiet);
+      margin-bottom: 4px;
+    }
+    .store-name {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .benefit-pill {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: var(--fill);
+      font-size: 14px;
+      font-weight: 600;
+      width: 100%;
+    }
+    .meta {
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--quiet);
+      line-height: 1.4;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .map-link {
+      color: var(--text);
+      font-weight: 600;
+      text-decoration: none;
+      background: var(--fill);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .today-pill {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--amber);
+      background: var(--amber-bg);
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-right: 6px;
+    }
+    .welcome-pill {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--green);
+      background: var(--green-bg);
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-right: 6px;
+    }
+    .hot-tag {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--red);
+      background: rgba(185, 28, 28, 0.12);
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+    .copy-btn {
+      appearance: none;
+      border: 0;
+      background: var(--fill);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      min-height: 36px;
+      padding: 0 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+    .status-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--green);
+      background: var(--green-bg);
+      padding: 4px 10px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+    .btn {
+      appearance: none;
+      border: 0;
+      width: 100%;
+      min-height: 46px;
+      border-radius: 12px;
+      background: var(--key);
+      color: var(--on-key);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 14px;
+      transition: transform 120ms ease-out;
+    }
+    .btn.secondary {
+      background: var(--fill);
+      color: var(--text);
+    }
+    .btn:active { transform: scale(0.97); }
+
+    .form-group {
+      margin-top: 14px;
+    }
+    .form-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .input, .select {
+      appearance: none;
+      width: 100%;
+      min-height: 46px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--fill);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 15px;
+      padding: 0 14px;
+      outline: none;
+    }
+    .input:focus, .select:focus {
+      box-shadow: 0 0 0 2px var(--key);
+    }
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--fill);
+      cursor: pointer;
+      min-height: 44px;
+    }
+    .check-box {
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      border: 1.5px solid var(--quiet);
+      background: transparent;
+      flex-shrink: 0;
+      margin-top: 1px;
+      position: relative;
+      cursor: pointer;
+    }
+    .check-box:checked {
+      background: var(--key);
+      border-color: var(--key);
+    }
+    .check-box:checked::after {
+      content: "";
+      position: absolute;
+      left: 6px;
+      top: 2px;
+      width: 5px;
+      height: 10px;
+      border: solid var(--on-key);
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+    }
+    .check-text {
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--text);
+    }
+    .check-sub {
+      display: block;
+      font-size: 12px;
+      color: var(--quiet);
+      margin-top: 2px;
+    }
+    .notice {
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--red);
+      min-height: 18px;
+    }
+    .success-msg {
+      margin-top: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--green);
+    }
+
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.48);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 50;
+      padding: 12px;
+    }
+    .sheet-backdrop.open { display: flex; }
+    .sheet {
+      width: 100%;
+      max-width: 520px;
+      background: var(--card);
+      border-radius: 24px;
+      padding: 20px 18px calc(20px + env(safe-area-inset-bottom));
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.14);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .sheet-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .sheet-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+    }
+    .close-btn {
+      appearance: none;
+      border: 0;
+      background: var(--fill);
+      color: var(--text);
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .stat-card {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 16px;
+    }
+    .stat-label {
+      font-size: 12px;
+      color: var(--quiet);
+    }
+    .stat-val {
+      margin-top: 6px;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .stat-unit {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--quiet);
+      margin-left: 2px;
+    }
+    .lead-row {
+      padding: 12px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .lead-main {
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .lead-sub {
+      font-size: 12px;
+      color: var(--quiet);
+      margin-top: 2px;
+    }
+    .single-stamp-box {
+      margin-top: 12px;
+      padding: 18px 12px;
+      border-radius: 14px;
+      background: var(--card);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .single-stamp-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 112px;
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 700;
+      background: var(--green-bg);
+      color: var(--green);
+    }
+    .status-dot.used {
+      color: var(--quiet);
+      background: var(--fill);
+    }
+    .card.is-used {
+      opacity: 0.68;
+    }
+    .single-stamp-badge.used {
+      background: var(--fill);
+      color: var(--quiet);
+      border: 1.5px solid var(--faint);
+    }
+    .pin-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .pin-row .input {
+      flex: 1;
+      text-align: center;
+      letter-spacing: 0.25em;
+      font-weight: 700;
+    }
+    .pin-row .btn {
+      margin-top: 0;
+      width: auto;
+      padding: 0 16px;
+      white-space: nowrap;
+    }
+    .footer {
+      margin-top: 24px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--quiet);
+      line-height: 1.5;
+    }
+    .splash {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: linear-gradient(160deg, #0B172E 0%, #162E58 100%);
+      color: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      transition: opacity 360ms ease-out, transform 360ms ease-out;
+      cursor: pointer;
+    }
+    .splash.hide {
+      opacity: 0;
+      transform: scale(1.03);
+      pointer-events: none;
+    }
+    .splash-icon {
+      width: 68px;
+      height: 68px;
+      border-radius: 20px;
+      background: #FACC15;
+      color: #0F1E3A;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+      box-shadow: 0 10px 28px rgba(250, 204, 21, 0.28);
+    }
+    .splash-tag {
+      font-size: 13px;
+      font-weight: 700;
+      color: #FACC15;
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+    }
+    .splash-title {
+      font-family: 'Do Hyeon', Pretendard, sans-serif;
+      font-size: 50px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 0;
+      line-height: 1.1;
+    }
+    .splash-title span {
+      color: #FACC15;
+    }
+    .splash-sub {
+      margin-top: 12px;
+      font-size: 15px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.86);
+    }
+    .splash-loading {
+      margin-top: 26px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.72);
+    }
+    .splash-spinner {
+      width: 14px;
+      height: 14px;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      border-top-color: #FACC15;
+      border-radius: 50%;
+      animation: spin 750ms linear infinite;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .splash-foot {
+      position: absolute;
+      bottom: calc(28px + env(safe-area-inset-bottom));
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.56);
+    }
+    .theme-preview-box {
+      border-radius: 18px;
+      padding: 14px;
+      background: var(--ground);
+      border: 1px solid rgba(17,18,20,0.08);
+      margin-bottom: 14px;
+    }
+    .theme-preview-banner {
+      border-radius: 14px;
+      padding: 14px;
+      background: var(--banner-bg, linear-gradient(135deg, #0F1E3A 0%, #1B3668 100%));
+      color: #fff;
+      margin-bottom: 10px;
+    }
+    .theme-preview-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: var(--accent-color, #FACC15);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .theme-preview-title {
+      font-size: 16px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .theme-preview-logo {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      object-fit: cover;
+      background: rgba(255,255,255,0.16);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .theme-preview-logo.ring {
+      border-radius: 999px;
+      border: 2px solid var(--accent-color, #FACC15);
+    }
+    .theme-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .color-pill {
+      appearance: none;
+      border: 1.5px solid rgba(17,18,20,0.1);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+    .color-pill.active {
+      border-color: #0F1E3A;
+      background: #FFFBEB;
+      color: #0F1E3A;
+      box-shadow: 0 0 0 1px #0F1E3A inset;
+    }
+    .dot-pair {
+      display: inline-flex;
+      align-items: center;
+    }
+    .dot-pair span {
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      display: inline-block;
+      border: 1px solid rgba(0,0,0,0.12);
+    }
+    .dot-pair span + span { margin-left: -4px; }
+    .pill-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pill-opt {
+      appearance: none;
+      border: 1.5px solid rgba(17,18,20,0.12);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pill-opt.active {
+      background: #0F1E3A;
+      border-color: #0F1E3A;
+      color: #fff;
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="splash" id="splashScreen" onclick="closeSplash()">
+    <div class="splash-icon" aria-hidden="true">
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/>
+        <path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/>
+      </svg>
+    </div>
+    <div class="splash-tag">진주 가좌동 · 경상대</div>
+    <h2 class="splash-title">쿠폰의 <span>정석</span></h2>
+    <div class="splash-sub">사장님 무료 홍보 · 학생 단골 할인</div>
+    <div class="splash-loading">
+      <span class="splash-spinner"></span>
+      <span>로딩 중...</span>
+    </div>
+    <div class="splash-foot">슈퍼맨 공인중개사무소</div>
+  </div>
+
+  <div class="wrap">
+    <a class="ad-banner" id="topAdBanner" href="https://supermanjinju.github.io/" target="_blank" rel="noopener">
+      <div class="ad-top-row">
+        <span class="ad-eyebrow" id="adEyebrow">스폰서 광고 · 쿠폰의 정석</span>
+        <span class="ad-pill">AD</span>
+      </div>
+      <div class="ad-title" id="adTitle">슈퍼맨 공인중개사무소 · 경상대 원룸·상가</div>
+      <div class="ad-desc" id="adDesc">가좌동 매물·시세 상담 010-3596-3787 (터치해서 홈페이지 보기)</div>
+    </a>
+
+    <nav class="tabs" aria-label="화면 전환">
+      <button class="tab-btn active" data-tab="student">학생 쿠폰</button>
+      <button class="tab-btn" data-tab="owner">사장님 등록</button>
+      <button class="tab-btn" data-tab="db">모인 DB</button>
+      <button class="tab-btn" data-tab="design">꾸미기</button>
+    </nav>
+
+    <script>
+      // ▼ 1단계에서 만든 Google Apps Script 웹 앱 URL을 아래 큰따옴표 안에 붙여넣으세요!
+      window.COUPON_API_URL = "";
+    </script>
+    <!-- 1. 학생 쿠폰 보기 -->
+    <section id="tab-student">
+      <div class="search-box">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input class="search-input" id="searchInput" type="search" placeholder="가게 이름, 할인 메뉴 검색" />
+      </div>
+      <div class="cat-grid" id="catChips">
+        <button class="cat-item active" data-cat="전체">
+          <span class="cat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
+          <span>전체</span>
+        </button>
+        <button class="cat-item" data-cat="자취 웰컴팩">
+          <span class="cat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
+          <span>자취웰컴</span>
+        </button>
+        <button class="cat-item" data-cat="카페·디저트">
+          <span class="cat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg></span>
+          <span>카페·디저트</span>
+        </button>
+        <button class="cat-item" data-cat="식당·야식">
+          <span class="cat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg></span>
+          <span>식당·한식</span>
+        </button>
+        <button class="cat-item" data-cat="치킨·피자">
+          <span class="cat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 2 19h20L12 2Z"/><circle cx="12" cy="14" r="1.5"/><circle cx="9.5" cy="11" r="1"/></svg></span>
+          <span>치킨·피자</span>
+        </button>
+        <button class="cat-item" data-cat="중식·분식">
+          <span class="cat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22a8 8 0 0 0 8-8H4a8 8 0 0 0 8 8Z"/><path d="M4 10h16"/><path d="M8 6l2-4"/><path d="M14 6l2-4"/></svg></span>
+          <span>중식·분식</span>
+        </button>
+        <button class="cat-item" data-cat="생활·편의">
+          <span class="cat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></span>
+          <span>생활·편의</span>
+        </button>
+        <button class="cat-item" data-cat="야식·주점">
+          <span class="cat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span>
+          <span>야식·주점</span>
+        </button>
+      </div>
+      <div class="list two-col" id="couponList"></div>
+    </section>
+
+    <!-- 2. 사장님 무료 등록 -->
+    <section id="tab-owner" class="hidden">
+      <div class="card">
+        <h2 style="margin:0;font-size:18px;">가좌동 사장님 무료 홍보 등록</h2>
+        <p class="sub" style="margin-top:6px;">등록비 0원! 경상대 학생들에게 매장 할인 혜택을 무료로 알려드려요.</p>
+
+        <div class="form-group">
+          <label class="form-label" for="ownerBenefit">1. 학생 할인·서비스 내용</label>
+          <input class="input" id="ownerBenefit" placeholder="예: 아메리카노 500원 할인 또는 사이즈업" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="ownerExpiry">2. 쿠폰 사용 기간</label>
+          <select class="select" id="ownerExpiry">
+            <option value="발급일로부터 7일">발급일로부터 7일</option>
+            <option value="발급일로부터 30일">발급일로부터 30일</option>
+            <option value="2027.02.28까지 (개강 시즌)">2027.02.28까지 (개강 시즌)</option>
+            <option value="별도 공지 시까지 상시">별도 공지 시까지 상시</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="ownerStore">3. 가게 이름</label>
+          <input class="input" id="ownerStore" placeholder="예: 가좌길 커피로스터스" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="ownerCat">4. 업종 / 구분</label>
+          <select class="select" id="ownerCat">
+            <option value="카페·디저트">카페·디저트</option>
+            <option value="식당·야식">식당·한식</option>
+            <option value="치킨·피자">치킨·피자</option>
+            <option value="중식·분식">중식·분식</option>
+            <option value="야식·주점">야식·주점</option>
+            <option value="생활·편의">생활·편의</option>
+            <option value="자취 웰컴팩">자취 웰컴팩 (부동산 상담 학생 전용)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="ownerAddr">5. 가게 도로명 주소 (지도 연결용)</label>
+          <input class="input" id="ownerAddr" placeholder="예: 경남 진주시 가좌길 82" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="ownerPhone">6. 사장님 연락처</label>
+          <input class="input" id="ownerPhone" type="tel" placeholder="010-0000-0000" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="ownerPinSet">7. 매장 확인 코드 4자리 (도장 찍을 때 사용)</label>
+          <input class="input" id="ownerPinSet" type="tel" maxlength="4" placeholder="숫자 4자리 (미입력 시 1234)" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="ownerLimit">8. 선착순 발행 수량 (장수 제한)</label>
+          <input class="input" id="ownerLimit" type="number" min="1" placeholder="예: 10 (비워두면 무제한)" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="ownerPhoto">9. 가게 사진 (선택)</label>
+          <input class="input" id="ownerPhoto" type="file" accept="image/*" style="padding-top:10px;" />
+        </div>
+
+        <label class="check-row">
+          <input class="check-box" id="ownerMarketing" type="checkbox" />
+          <span class="check-text">
+            [선택] 슈퍼맨 공인중개사무소 상가·점포 매물 및 가좌동 상권 소식 안내 수신 동의
+            <span class="check-sub">동의하지 않아도 무료 매장 홍보는 정상 등록됩니다.</span>
+          </span>
+        </label>
+
+        <label class="check-row">
+          <input class="check-box" id="ownerSpaceInterest" type="checkbox" />
+          <span class="check-text">
+            [선택·비공개] 추후 점포 이전·확장·양도 시 시세 상담 원함
+            <span class="check-sub">학생 화면에는 절대 노출되지 않으며, 대표님께만 표시됩니다.</span>
+          </span>
+        </label>
+
+        <div class="notice" id="ownerErr"></div>
+        <div class="success-msg hidden" id="ownerOk"></div>
+        <button class="btn" id="ownerSubmitBtn" type="button">무료 홍보 등록하기</button>
+      </div>
+    </section>
+
+    <!-- 3. 모인 DB 미리보기 -->
+    <section id="tab-db" class="hidden">
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-label">등록된 사장님</div>
+          <div class="stat-val" id="statOwners">0<span class="stat-unit">곳</span></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">쿠폰 받은 학생</div>
+          <div class="stat-val" id="statStudents">0<span class="stat-unit">명</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 style="margin:0 0 8px;font-size:16px;">상단 광고 배너 설정 (관리자용)</h2>
+        <div class="form-group" style="margin-top:8px;">
+          <label class="form-label" for="adEditTitle">광고 제목</label>
+          <input class="input" id="adEditTitle" placeholder="예: 슈퍼맨 공인중개사무소 · 경상대 원룸·상가" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="adEditDesc">광고 설명 / 연락처</label>
+          <input class="input" id="adEditDesc" placeholder="예: 가좌동 매물·시세 상담 010-3596-3787" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="adEditUrl">연결 링크 (선택)</label>
+          <input class="input" id="adEditUrl" placeholder="https://supermanjinju.github.io/" />
+        </div>
+        <button class="btn" type="button" onclick="saveTopAd()">상단 광고 배너 적용</button>
+        <div class="success-msg hidden" id="adSaveOk">상단 광고 배너가 바뀌었습니다!</div>
+      </div>
+
+      <div class="card">
+        <h2 style="margin:0 0 8px;font-size:16px;">수집된 연락처 풀 & 사장님 보고</h2>
+        <p class="sub" style="margin:0 0 10px;">'선택 동의' 연락처와 비공개 자리 상담 신호, 월간 보고 문구를 바로 확인할 수 있어요.</p>
+        <div class="success-msg hidden" id="copyToast" style="margin-bottom:8px;"></div>
+        <div id="leadList"></div>
+      </div>
+    </section>
+
+    <!-- 4. 사이트 꾸미기 (실시간 편집기) -->
+    <section id="tab-design" class="hidden">
+      <div class="theme-preview-box" id="designPreviewBox">
+        <div class="theme-preview-banner">
+          <div class="theme-preview-top">
+            <span id="prevEyebrow">진주 가좌동 · 경상대</span>
+            <span class="ad-pill" id="prevBadge">AD</span>
+          </div>
+          <div class="theme-preview-title">
+            <span class="theme-preview-logo" id="prevLogoWrap">🎟️</span>
+            <span id="prevSiteTitle">쿠폰의 정석</span>
+          </div>
+          <div style="font-size:12px;opacity:0.86;margin-top:4px;" id="prevSiteSub">사장님 무료 홍보 · 학생 단골 할인</div>
+        </div>
+        <div style="background:var(--card);border-radius:12px;padding:10px 12px;font-size:12px;display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-weight:700;" id="prevAdTitle">슈퍼맨 공인중개사무소 · 경상대 원룸·상가</span>
+          <span style="color:var(--green);font-weight:700;">미리보기</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="form-group" style="margin-top:0;">
+          <label class="form-label">컬러 조합</label>
+          <div class="theme-grid-2" id="themeColorPills">
+            <button type="button" class="color-pill active" data-theme="yellow-navy">
+              <span class="dot-pair"><span style="background:#FDE68A;"></span><span style="background:#0F1E3A;"></span></span>
+              <span>노랑 · 네이비</span>
+            </button>
+            <button type="button" class="color-pill" data-theme="navy-gold">
+              <span class="dot-pair"><span style="background:#0F1E3A;"></span><span style="background:#EAB308;"></span></span>
+              <span>네이비 · 골드</span>
+            </button>
+            <button type="button" class="color-pill" data-theme="green-mint">
+              <span class="dot-pair"><span style="background:#064E3B;"></span><span style="background:#34D399;"></span></span>
+              <span>그린 · 민트</span>
+            </button>
+            <button type="button" class="color-pill" data-theme="slate-coral">
+              <span class="dot-pair"><span style="background:#1E293B;"></span><span style="background:#FB7185;"></span></span>
+              <span>슬레이트 · 코랄</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">로고 사진 & 스탬프</label>
+          <div class="pill-btn-row" style="margin-bottom:8px;">
+            <label class="pill-opt" style="display:inline-flex;align-items:center;gap:4px;">
+              📷 사진 바꾸기
+              <input type="file" id="designLogoFile" accept="image/*" class="hidden" />
+            </label>
+            <button type="button" class="pill-opt" id="designLogoReset">기본 아이콘</button>
+          </div>
+          <div class="pill-btn-row" id="logoStylePills">
+            <button type="button" class="pill-opt active" data-logostyle="square">사각 로고</button>
+            <button type="button" class="pill-opt" data-logostyle="ring">원형 (링형)</button>
+            <button type="button" class="pill-opt" data-logostyle="none">로고 없음</button>
+          </div>
+        </div>
+
+        <div class="theme-grid-2" style="margin-top:14px;">
+          <div>
+            <label class="form-label" for="designEyebrow">상단 라벨</label>
+            <input class="input" id="designEyebrow" value="진주 가좌동 · 경상대" />
+          </div>
+          <div>
+            <label class="form-label" for="designBadge">오른쪽 배지</label>
+            <input class="input" id="designBadge" value="AD" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="designSiteTitle">사이트 큰 제목</label>
+          <input class="input" id="designSiteTitle" value="쿠폰의 정석" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="designSiteSub">부제 / 설명</label>
+          <input class="input" id="designSiteSub" value="사장님 무료 홍보 · 학생 단골 할인" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="designAdTitle">상단 배너 제목</label>
+          <input class="input" id="designAdTitle" value="슈퍼맨 공인중개사무소 · 경상대 원룸·상가" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="designAdDesc">상단 배너 설명 / 연락처</label>
+          <input class="input" id="designAdDesc" value="가좌동 매물·시세 상담 010-3596-3787 (터치해서 홈페이지 보기)" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="designAdUrl">상단 배너 연결 링크</label>
+          <input class="input" id="designAdUrl" value="https://supermanjinju.github.io/" />
+        </div>
+
+        <div class="theme-grid-2" style="margin-top:16px;">
+          <button type="button" class="btn secondary" style="margin-top:0;" id="designResetBtn">기본값 복원</button>
+          <button type="button" class="btn" style="margin-top:0;background:#0F1E3A;color:#FACC15;" id="designSaveBtn">저장하고 적용</button>
+        </div>
+        <div class="success-msg hidden" id="designSaveOk" style="margin-top:10px;">사이트 디자인이 저장되어 바로 적용됐어요!</div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      슈퍼맨 공인중개사무소 · 경상남도 진주시 가좌길 82 (1층)<br />
+      대표 최상진 · 010-3596-3787 · 등록번호 48170-2026-00034
+    </footer>
+  </div>
+
+  <!-- 쿠폰 받기 시트 -->
+  <div class="sheet-backdrop" id="claimSheet">
+    <div class="sheet" role="dialog" aria-modal="true">
+      <div class="sheet-head">
+        <h2 class="sheet-title" id="sheetTitle">쿠폰 받기</h2>
+        <button class="close-btn" id="sheetCloseBtn" type="button">닫기</button>
+      </div>
+      <p class="sub" id="sheetBenefit" style="margin-top:6px;"></p>
+
+      <div id="sheetFormArea">
+        <div class="form-group">
+          <label class="form-label" for="stuName">이름 (또는 닉네임)</label>
+          <input class="input" id="stuName" placeholder="예: 김경상" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="stuPhone">휴대폰 번호</label>
+          <input class="input" id="stuPhone" type="tel" placeholder="010-0000-0000" />
+        </div>
+
+        <label class="check-row">
+          <input class="check-box" id="stuMarketing" type="checkbox" />
+          <span class="check-text">
+            [선택] 슈퍼맨 공인중개사무소 경상대 원룸·자취방 꿀팁 및 추천 매물 안내 받기
+            <span class="check-sub">선택 항목이며, 동의 없이도 할인 쿠폰은 바로 발급됩니다.</span>
+          </span>
+        </label>
+
+        <div class="notice" id="stuErr"></div>
+        <button class="btn" id="stuSubmitBtn" type="button">할인 쿠폰 바로 받기</button>
+      </div>
+
+      <div id="sheetDoneArea" class="hidden" style="margin-top:14px;">
+        <div class="benefit-pill" style="text-align:center;padding:16px;">
+          <div style="font-size:12px;color:var(--quiet);">계산대에서 사장님께 보여주세요 (시안)</div>
+          <div style="font-size:20px;font-weight:700;margin-top:4px;" id="issuedCode">SM-2026</div>
+          <div style="font-size:12px;color:var(--quiet);margin-top:2px;" id="issuedExpiry">사용 기간: 발급일로부터 30일</div>
+          <div class="single-stamp-box" id="singleStampBox">
+            <span class="single-stamp-badge" id="singleStampBadge">사용 가능 (1회)</span>
+            <div style="font-size:12px;color:var(--quiet);" id="singleStampTime">사장님 확인 후 사용 완료 처리됩니다</div>
+          </div>
+        </div>
+
+        <div class="form-group" id="pinControlGroup">
+          <label class="form-label" for="ownerPinInput" id="ownerPinLabel">사장님 확인 코드 4자리</label>
+          <div class="pin-row">
+            <input class="input" id="ownerPinInput" type="tel" maxlength="4" placeholder="비밀번호 4자리" />
+            <button class="btn" id="useStampBtn" type="button">사용 완료</button>
+          </div>
+          <div class="notice" id="pinErr"></div>
+          <div class="success-msg hidden" id="pinOk"></div>
+        </div>
+
+        <button class="btn secondary" id="sheetDoneClose" type="button">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function getTodayStr() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+
+    const SAMPLE_STORES = [
+      { id: "sample_1", cat: "카페·디저트", name: "가좌후문 카페 (샘플)", benefit: "아메리카노 전 메뉴 500원 할인", addr: "경남 진주시 가좌길 82 (경상대 후문)", expiry: "발급일로부터 30일", isTodayDemo: true, isSample: true },
+      { id: "sample_2", cat: "식당·야식", name: "가좌길 돈까스·덮밥 (샘플)", benefit: "식사 주문 시 탄산음료 1캔 무료", addr: "경남 진주시 진주대로 501 (정문)", expiry: "발급일로부터 7일", limit: 10, isSample: true },
+      { id: "sample_3", cat: "생활·편의", name: "24시 가좌 스터디카페 (샘플)", benefit: "첫 달 정기권 10% 추가 할인", addr: "경남 진주시 가좌길 74", expiry: "2027.02.28까지 (개강 시즌)", isSample: true },
+      { id: "sample_4", cat: "자취 웰컴팩", name: "자취방 입주청소·이사 (샘플)", benefit: "슈퍼맨 부동산 상담·계약 학생 1만 원 할인", addr: "경남 진주시 가좌동 일대", expiry: "별도 공지 시까지 상시", isWelcome: true, isSample: true }
+    ];
+
+    let activeCat = "전체";
+    let searchQuery = "";
+    let activeStoreId = null;
+
+    function getCustomStores() {
+      const list = [];
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && k.startsWith("gajwa_store_")) {
+          try { list.push(JSON.parse(localStorage.getItem(k))); } catch {}
+        }
+      }
+      return list;
+    }
+
+    function getLeads() {
+      const list = [];
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && k.startsWith("gajwa_lead_")) {
+          try { list.push(JSON.parse(localStorage.getItem(k))); } catch {}
+        }
+      }
+      return list.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+    }
+
+    function isClaimed(storeId) {
+      return localStorage.getItem("gajwa_claim_" + storeId);
+    }
+
+    function getAllStores() {
+      const custom = getCustomStores().sort((a, b) => (b.ts || 0) - (a.ts || 0));
+      const server = Array.isArray(window.__SERVER_STORES__) ? window.__SERVER_STORES__ : [];
+      const seenIds = new Set(server.map(s => s.id));
+      const localOnly = custom.filter(s => !seenIds.has(s.id));
+      return [...server, ...localOnly, ...SAMPLE_STORES];
+    }
+
+    function renderCoupons() {
+      const today = getTodayStr();
+      const all = getAllStores();
+      let filtered = activeCat === "전체" ? all : all.filter(s => s.cat === activeCat);
+      if (searchQuery) {
+        filtered = filtered.filter(s =>
+          (s.name && s.name.toLowerCase().includes(searchQuery)) ||
+          (s.benefit && s.benefit.toLowerCase().includes(searchQuery)) ||
+          (s.addr && s.addr.toLowerCase().includes(searchQuery))
+        );
+      }
+      const container = document.getElementById("couponList");
+      if (!filtered.length) {
+        container.innerHTML = '<div class="card"><div class="empty">조건에 맞는 쿠폰이 아직 없어요.</div></div>';
+        return;
+      }
+      container.innerHTML = filtered.map(s => {
+        const claimed = isClaimed(s.id);
+        const usedAt = getUsedTime(s.id);
+        const issuedCnt = parseInt(localStorage.getItem("gajwa_cnt_" + s.id) || "0", 10);
+        const limitNum = s.limit ? parseInt(s.limit, 10) : 0;
+        const remain = limitNum > 0 ? Math.max(0, limitNum - issuedCnt) : null;
+        const isSoldOut = limitNum > 0 && remain === 0 && !claimed;
+        const isToday = s.createdDate === today || s.isTodayDemo;
+        const isWelcome = s.cat === "자취 웰컴팩" || s.isWelcome;
+        const mapUrl = "https://map.naver.com/p/search/" + encodeURIComponent(s.addr);
+        let badgeHtml = '<span class="status-dot">사용 가능</span>';
+        if (usedAt) {
+          badgeHtml = '<span class="status-dot used">사용 완료</span>';
+        } else if (isSoldOut) {
+          badgeHtml = '<span class="hot-tag" style="margin-top:0;">선착순 마감</span>';
+        }
+        return `
+          <article class="card ${usedAt ? 'is-used' : ''}">
+            <div class="card-top">
+              <div class="store-cat">
+                ${isToday ? '<span class="today-pill">신규등록</span>' : ''}${isWelcome ? '<span class="welcome-pill">웰컴팩</span>' : ''}${s.cat}
+              </div>
+              ${badgeHtml}
+            </div>
+            <div class="card-mid">
+              <div class="store-thumb">
+                ${s.photo ? `<img src="${s.photo}" alt="${s.name}" />` : '<span>가게<br>사진</span>'}
+              </div>
+              <div class="store-info-right">
+                <h3 class="store-name">${s.name}</h3>
+                <div class="meta" style="margin-top:6px;">
+                  <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${s.addr}</span>
+                  <a class="map-link" href="${mapUrl}" target="_blank" rel="noopener">지도</a>
+                </div>
+                <div style="margin-top:4px;font-size:11px;color:var(--quiet);">
+                  ${s.expiry || "발급일로부터 30일"}${limitNum > 0 ? ` · <strong>선착순 ${limitNum}장 (${remain}장 남음)</strong>` : ''}
+                </div>
+              </div>
+            </div>
+            <div class="card-bottom-row">
+              <div class="benefit-pill">${s.benefit}</div>
+              <button class="btn ${claimed || isSoldOut ? 'secondary' : ''}" ${isSoldOut ? 'disabled style="opacity:0.55;cursor:not-allowed;"' : `onclick="openClaim('${s.id}')"`}>
+                ${usedAt ? '사용 완료' : (claimed ? '내 쿠폰 보기' : (isSoldOut ? '마감됨' : '쿠폰 받기'))}
+              </button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function getUsedTime(storeId) {
+      return localStorage.getItem("gajwa_used_" + storeId) || "";
+    }
+
+    function renderStamps(storeId) {
+      const usedAt = getUsedTime(storeId);
+      const badge = document.getElementById("singleStampBadge");
+      const timeEl = document.getElementById("singleStampTime");
+      const pinGroup = document.getElementById("pinControlGroup");
+      if (usedAt) {
+        badge.textContent = "사용 완료";
+        badge.classList.add("used");
+        timeEl.textContent = "사용 일시: " + usedAt;
+        pinGroup.classList.add("hidden");
+      } else {
+        badge.textContent = "사용 가능 (1회)";
+        badge.classList.remove("used");
+        timeEl.textContent = "사장님 확인 코드 입력 후 사용 완료됩니다";
+        pinGroup.classList.remove("hidden");
+      }
+    }
+
+    function openClaim(storeId) {
+      const all = [...getCustomStores(), ...SAMPLE_STORES];
+      const store = all.find(s => s.id === storeId);
+      if (!store) return;
+      activeStoreId = storeId;
+      document.getElementById("sheetTitle").textContent = store.name;
+      document.getElementById("sheetBenefit").textContent = store.benefit;
+      document.getElementById("stuErr").textContent = "";
+      document.getElementById("pinErr").textContent = "";
+      document.getElementById("pinOk").classList.add("hidden");
+      document.getElementById("ownerPinInput").value = "";
+
+      const claimed = isClaimed(storeId);
+      document.getElementById("ownerPinLabel").textContent = store.isSample
+        ? "사장님 확인 코드 4자리 (샘플 테스트용: 1234)"
+        : "사장님 확인 코드 4자리 (사장님 등록 시 설정한 숫자)";
+      if (claimed) {
+        document.getElementById("sheetFormArea").classList.add("hidden");
+        document.getElementById("sheetDoneArea").classList.remove("hidden");
+        document.getElementById("issuedCode").textContent = claimed;
+        document.getElementById("issuedExpiry").textContent = "사용 기간: " + (store.expiry || "발급일로부터 30일");
+        renderStamps(storeId);
+      } else {
+        document.getElementById("sheetFormArea").classList.remove("hidden");
+        document.getElementById("sheetDoneArea").classList.add("hidden");
+      }
+      document.getElementById("claimSheet").classList.add("open");
+    }
+
+    document.getElementById("useStampBtn").addEventListener("click", async () => {
+      const pin = document.getElementById("ownerPinInput").value.trim();
+      const err = document.getElementById("pinErr");
+      const ok = document.getElementById("pinOk");
+      err.textContent = "";
+      ok.classList.add("hidden");
+
+      if (getUsedTime(activeStoreId)) {
+        err.textContent = "이미 사용 완료된 쿠폰입니다.";
+        return;
+      }
+
+      if ((window.COUPON_API_URL || "").trim()) {
+        const res = await postToServer({
+          action: "verifyPin",
+          storeId: activeStoreId,
+          code: localStorage.getItem("gajwa_claim_" + activeStoreId) || "",
+          pin
+        });
+        if (!res || !res.ok) {
+          err.textContent = (res && res.error) || "매장 확인 코드 4자리가 일치하지 않습니다.";
+          return;
+        }
+        localStorage.setItem("gajwa_used_" + activeStoreId, res.usedAt || "사용완료");
+      } else {
+        const all = getAllStores();
+        const store = all.find(s => s.id === activeStoreId);
+        const expectedPin = (store && store.pin) ? store.pin : "1234";
+        if (pin !== expectedPin) {
+          err.textContent = "매장 확인 코드 4자리가 일치하지 않습니다.";
+          return;
+        }
+        const now = new Date();
+        const stampStr = `${now.getMonth() + 1}/${now.getDate()} ${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+        localStorage.setItem("gajwa_used_" + activeStoreId, stampStr);
+      }
+
+      document.getElementById("ownerPinInput").value = "";
+      renderStamps(activeStoreId);
+      renderCoupons();
+      ok.textContent = "쿠폰 사용 처리가 완료되었습니다!";
+      ok.classList.remove("hidden");
+    });
+
+    function closeClaim() {
+      document.getElementById("claimSheet").classList.remove("open");
+    }
+
+    document.getElementById("sheetCloseBtn").addEventListener("click", closeClaim);
+    document.getElementById("sheetDoneClose").addEventListener("click", closeClaim);
+
+    document.getElementById("stuSubmitBtn").addEventListener("click", async () => {
+      const name = document.getElementById("stuName").value.trim();
+      const phone = document.getElementById("stuPhone").value.trim();
+      const consent = document.getElementById("stuMarketing").checked;
+      const err = document.getElementById("stuErr");
+      err.textContent = "";
+      if (!name || !phone) {
+        err.textContent = "이름과 휴대폰 번호를 입력해 주세요.";
+        return;
+      }
+
+      let code = "SM-" + String(Math.floor(1000 + Math.random() * 9000));
+      if ((window.COUPON_API_URL || "").trim()) {
+        const res = await postToServer({
+          action: "issueCoupon",
+          storeId: activeStoreId,
+          stuName: name,
+          stuPhone: phone,
+          marketing: consent
+        });
+        if (!res || !res.ok) {
+          err.textContent = (res && res.error) || "쿠폰 발급 중 오류가 발생했습니다.";
+          return;
+        }
+        code = res.code;
+        if (res.used && res.usedAt) localStorage.setItem("gajwa_used_" + activeStoreId, res.usedAt);
+      }
+
+      localStorage.setItem("gajwa_claim_" + activeStoreId, code);
+      const prevCnt = parseInt(localStorage.getItem("gajwa_cnt_" + activeStoreId) || "0", 10);
+      localStorage.setItem("gajwa_cnt_" + activeStoreId, String(prevCnt + 1));
+      const leadId = "gajwa_lead_stu_" + Date.now();
+      localStorage.setItem(leadId, JSON.stringify({
+        type: "학생",
+        name,
+        phone,
+        consent,
+        ts: Date.now()
+      }));
+      document.getElementById("sheetFormArea").classList.add("hidden");
+      document.getElementById("sheetDoneArea").classList.remove("hidden");
+      const all = getAllStores();
+      const store = all.find(s => s.id === activeStoreId);
+      document.getElementById("issuedCode").textContent = code;
+      document.getElementById("issuedExpiry").textContent = "사용 기간: " + ((store && store.expiry) || "발급일로부터 30일");
+      renderStamps(activeStoreId);
+      renderCoupons();
+      renderDb();
+    });
+
+    let pendingOwnerPhoto = "";
+    document.getElementById("ownerPhoto").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) { pendingOwnerPhoto = ""; return; }
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          const size = 180;
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext("2d");
+          const minSide = Math.min(img.width, img.height);
+          const sx = (img.width - minSide) / 2;
+          const sy = (img.height - minSide) / 2;
+          ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+          pendingOwnerPhoto = canvas.toDataURL("image/jpeg", 0.72);
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById("ownerSubmitBtn").addEventListener("click", async () => {
+      const name = document.getElementById("ownerStore").value.trim();
+      const cat = document.getElementById("ownerCat").value;
+      const benefit = document.getElementById("ownerBenefit").value.trim();
+      const addr = document.getElementById("ownerAddr").value.trim() || "진주 가좌동";
+      const expiry = document.getElementById("ownerExpiry").value;
+      const phone = document.getElementById("ownerPhone").value.trim();
+      const rawPin = document.getElementById("ownerPinSet").value.replace(/[^0-9]/g, "");
+      const pin = rawPin.length === 4 ? rawPin : "1234";
+      const rawLimit = parseInt(document.getElementById("ownerLimit").value.trim(), 10);
+      const limit = (!isNaN(rawLimit) && rawLimit > 0) ? rawLimit : 0;
+      const consent = document.getElementById("ownerMarketing").checked;
+      const spaceInterest = document.getElementById("ownerSpaceInterest").checked;
+      const err = document.getElementById("ownerErr");
+      const ok = document.getElementById("ownerOk");
+
+      err.textContent = "";
+      ok.classList.add("hidden");
+
+      if (!name || !benefit || !phone) {
+        err.textContent = "가게 이름, 할인 내용, 사장님 연락처를 입력해 주세요.";
+        return;
+      }
+      if (rawPin.length > 0 && rawPin.length !== 4) {
+        err.textContent = "매장 확인 코드는 숫자 4자리로 입력해 주세요.";
+        return;
+      }
+
+      const normPhone = phone.replace(/[^0-9]/g, "");
+      const normName = name.replace(/\s+/g, "").toLowerCase();
+      const dup = getCustomStores().find(s =>
+        (s.phoneNorm && s.phoneNorm === normPhone) ||
+        (s.name && s.name.replace(/\s+/g, "").toLowerCase() === normName)
+      );
+      if (dup) {
+        err.textContent = "이미 등록된 업체(또는 연락처)입니다. 한 업체당 1개만 등록할 수 있어요.";
+        return;
+      }
+
+      if ((window.COUPON_API_URL || "").trim()) {
+        const res = await postToServer({
+          action: "registerStore",
+          cat, name, benefit, expiry, addr, phone, pin,
+          quota: limit,
+          consult: spaceInterest,
+          marketing: consent
+        });
+        if (!res || !res.ok) {
+          err.textContent = (res && res.error) || "등록 중 오류가 발생했습니다.";
+          return;
+        }
+        syncFromServer();
+      }
+
+      const id = "owner_" + Date.now();
+      localStorage.setItem("gajwa_store_" + id, JSON.stringify({
+        id, cat, name, benefit, addr, expiry, pin, limit,
+        photo: pendingOwnerPhoto,
+        phoneNorm: normPhone,
+        createdDate: getTodayStr(),
+        ts: Date.now()
+      }));
+      localStorage.setItem("gajwa_lead_owner_" + Date.now(), JSON.stringify({
+        type: "사장님",
+        storeId: id,
+        name,
+        addr,
+        phone,
+        pin,
+        limit,
+        consent,
+        spaceInterest,
+        ts: Date.now()
+      }));
+
+      document.getElementById("ownerStore").value = "";
+      document.getElementById("ownerBenefit").value = "";
+      document.getElementById("ownerAddr").value = "";
+      document.getElementById("ownerPhone").value = "";
+      document.getElementById("ownerPinSet").value = "";
+      document.getElementById("ownerLimit").value = "";
+      document.getElementById("ownerPhoto").value = "";
+      pendingOwnerPhoto = "";
+      document.getElementById("ownerMarketing").checked = false;
+      document.getElementById("ownerSpaceInterest").checked = false;
+
+      ok.textContent = "등록 완료! '학생 쿠폰' 탭과 '모인 DB 보기'에서 바로 확인해 보세요.";
+      ok.classList.remove("hidden");
+      renderCoupons();
+      renderDb();
+    });
+
+    function renderDb() {
+      const leads = getLeads();
+      const owners = leads.filter(l => l.type === "사장님");
+      const students = leads.filter(l => l.type === "학생");
+      document.getElementById("statOwners").innerHTML = `${owners.length}<span class="stat-unit">곳</span>`;
+      document.getElementById("statStudents").innerHTML = `${students.length}<span class="stat-unit">명</span>`;
+
+      const listEl = document.getElementById("leadList");
+      if (leads.length === 0) {
+        listEl.innerHTML = `<div class="sub">아직 테스트로 입력된 기록이 없어요. '학생 쿠폰'이나 '사장님 등록'에서 한번 입력해 보세요!</div>`;
+        return;
+      }
+      listEl.innerHTML = leads.map((l, idx) => {
+        const cnt = l.storeId ? parseInt(localStorage.getItem("gajwa_cnt_" + l.storeId) || "0", 10) : 0;
+        const msg = `사장님 안녕하세요! 슈퍼맨 부동산 최상진입니다. 이번 달 경상대 학생 ${cnt}명이 [${l.name}] 쿠폰을 받아 갔어요 😊`;
+        return `
+          <div class="lead-row">
+            <div>
+              <div class="lead-main">[${l.type}] ${l.name} · ${l.phone}</div>
+              ${l.addr ? `<div class="lead-sub">주소: ${l.addr}</div>` : ''}
+              ${l.pin ? `<div class="lead-sub">매장 확인 코드(비공개): ${l.pin}</div>` : ''}
+              <div class="lead-sub">안내 동의: ${l.consent ? "동의함 (활용 가능)" : "미동의 (쿠폰 용도만)"}</div>
+              ${l.spaceInterest ? '<span class="hot-tag">비공개: 추후 자리·임대 상담 관심</span>' : ''}
+              ${l.type === "사장님" ? `<div><button class="copy-btn" onclick="showReport(${idx})">사장님 보고 문구 보기 (발급 ${cnt}회)</button></div>` : ''}
+            </div>
+          </div>
+        `;
+      }).join("");
+      window.__leadMsgs = leads.map(l => {
+        const cnt = l.storeId ? parseInt(localStorage.getItem("gajwa_cnt_" + l.storeId) || "0", 10) : 0;
+        return `사장님 안녕하세요! 슈퍼맨 부동산 최상진입니다. 이번 달 경상대 학생 ${cnt}명이 [${l.name}] 쿠폰을 받아 갔어요 😊`;
+      });
+    }
+
+    function showReport(idx) {
+      const txt = (window.__leadMsgs && window.__leadMsgs[idx]) || "";
+      if (!txt) return;
+      const toast = document.getElementById("copyToast");
+      toast.textContent = "꾹 눌러서 복사해 카톡에 보내세요: " + txt;
+      toast.classList.remove("hidden");
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const t = btn.dataset.tab;
+        document.getElementById("tab-student").classList.toggle("hidden", t !== "student");
+        document.getElementById("tab-owner").classList.toggle("hidden", t !== "owner");
+        document.getElementById("tab-db").classList.toggle("hidden", t !== "db");
+        document.getElementById("tab-design").classList.toggle("hidden", t !== "design");
+        if (t === "db") renderDb();
+        if (t === "design") syncDesignPreview();
+      });
+    });
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      searchQuery = e.target.value.trim().toLowerCase();
+      renderCoupons();
+    });
+
+    document.querySelectorAll("#catChips .cat-item").forEach(ch => {
+      ch.addEventListener("click", () => {
+        document.querySelectorAll("#catChips .cat-item").forEach(c => c.classList.remove("active"));
+        ch.classList.add("active");
+        activeCat = ch.dataset.cat;
+        renderCoupons();
+      });
+    });
+
+    function closeSplash() {
+      const sp = document.getElementById("splashScreen");
+      if (!sp || sp.classList.contains("hide")) return;
+      sp.classList.add("hide");
+      setTimeout(() => { sp.style.display = "none"; }, 380);
+    }
+    setTimeout(closeSplash, 1500);
+
+    function loadTopAd() {
+      try {
+        const raw = localStorage.getItem("gajwa_top_ad");
+        if (!raw) return;
+        const ad = JSON.parse(raw);
+        if (ad.title) document.getElementById("adTitle").textContent = ad.title;
+        if (ad.desc) document.getElementById("adDesc").textContent = ad.desc;
+        if (ad.url) document.getElementById("topAdBanner").href = ad.url;
+        document.getElementById("adEditTitle").value = ad.title || "";
+        document.getElementById("adEditDesc").value = ad.desc || "";
+        document.getElementById("adEditUrl").value = ad.url || "";
+      } catch (e) {}
+    }
+
+    function saveTopAd() {
+      const title = document.getElementById("adEditTitle").value.trim() || "슈퍼맨 공인중개사무소 · 경상대 원룸·상가";
+      const desc = document.getElementById("adEditDesc").value.trim() || "가좌동 매물·시세 상담 010-3596-3787";
+      const url = document.getElementById("adEditUrl").value.trim() || "https://supermanjinju.github.io/";
+      localStorage.setItem("gajwa_top_ad", JSON.stringify({ title, desc, url }));
+      loadTopAd();
+      const ok = document.getElementById("adSaveOk");
+      ok.classList.remove("hidden");
+      setTimeout(() => ok.classList.add("hidden"), 2500);
+    }
+
+    const THEME_PRESETS = {
+      "yellow-navy": { ground: "#FDE68A", banner: "linear-gradient(135deg, #0F1E3A 0%, #1B3668 100%)", accent: "#FACC15" },
+      "navy-gold":   { ground: "#EEF2F7", banner: "linear-gradient(135deg, #0F1E3A 0%, #1E3A5F 100%)", accent: "#EAB308" },
+      "green-mint":  { ground: "#ECFDF5", banner: "linear-gradient(135deg, #064E3B 0%, #047857 100%)", accent: "#34D399" },
+      "slate-coral": { ground: "#FFF7ED", banner: "linear-gradient(135deg, #1E293B 0%, #334155 100%)", accent: "#FB7185" }
+    };
+
+    const DEFAULT_DESIGN = {
+      theme: "yellow-navy",
+      logoStyle: "square",
+      logoData: "",
+      eyebrow: "진주 가좌동 · 경상대",
+      badge: "AD",
+      siteTitle: "쿠폰의 정석",
+      siteSub: "사장님 무료 홍보 · 학생 단골 할인",
+      adTitle: "슈퍼맨 공인중개사무소 · 경상대 원룸·상가",
+      adDesc: "가좌동 매물·시세 상담 010-3596-3787 (터치해서 홈페이지 보기)",
+      adUrl: "https://supermanjinju.github.io/"
+    };
+
+    let currentDesign = { ...DEFAULT_DESIGN };
+
+    function applyDesignToDom(d) {
+      const preset = THEME_PRESETS[d.theme] || THEME_PRESETS["yellow-navy"];
+      document.documentElement.style.setProperty("--ground", preset.ground);
+      document.documentElement.style.setProperty("--banner-bg", preset.banner);
+      document.documentElement.style.setProperty("--accent-color", preset.accent);
+
+      const adEyebrow = document.getElementById("adEyebrow");
+      const adTitle = document.getElementById("adTitle");
+      const adDesc = document.getElementById("adDesc");
+      const topAd = document.getElementById("topAdBanner");
+      const adPill = topAd ? topAd.querySelector(".ad-pill") : null;
+      if (adEyebrow) adEyebrow.textContent = d.eyebrow + " · " + d.siteTitle;
+      if (adPill) adPill.textContent = d.badge || "AD";
+      if (adTitle) adTitle.textContent = d.adTitle;
+      if (adDesc) adDesc.textContent = d.adDesc;
+      if (topAd) topAd.href = d.adUrl || "https://supermanjinju.github.io/";
+
+      const spTag = document.querySelector(".splash-tag");
+      const spTitle = document.querySelector(".splash-title");
+      const spSub = document.querySelector(".splash-sub");
+      if (spTag) spTag.textContent = d.eyebrow;
+      if (spTitle) spTitle.textContent = d.siteTitle;
+      if (spSub) spSub.textContent = d.siteSub;
+    }
+
+    function syncDesignPreview() {
+      document.getElementById("prevEyebrow").textContent = document.getElementById("designEyebrow").value || DEFAULT_DESIGN.eyebrow;
+      document.getElementById("prevBadge").textContent = document.getElementById("designBadge").value || "AD";
+      document.getElementById("prevSiteTitle").textContent = document.getElementById("designSiteTitle").value || DEFAULT_DESIGN.siteTitle;
+      document.getElementById("prevSiteSub").textContent = document.getElementById("designSiteSub").value || DEFAULT_DESIGN.siteSub;
+      document.getElementById("prevAdTitle").textContent = document.getElementById("designAdTitle").value || DEFAULT_DESIGN.adTitle;
+
+      const logoWrap = document.getElementById("prevLogoWrap");
+      logoWrap.className = "theme-preview-logo" + (currentDesign.logoStyle === "ring" ? " ring" : "");
+      if (currentDesign.logoStyle === "none") {
+        logoWrap.style.display = "none";
+      } else {
+        logoWrap.style.display = "inline-flex";
+        if (currentDesign.logoData) {
+          logoWrap.innerHTML = `<img src="${currentDesign.logoData}" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;" alt="로고" />`;
+        } else {
+          logoWrap.textContent = "🎟️";
+        }
+      }
+    }
+
+    function loadDesign() {
+      try {
+        const raw = localStorage.getItem("gajwa_site_theme");
+        if (raw) currentDesign = { ...DEFAULT_DESIGN, ...JSON.parse(raw) };
+      } catch (e) {}
+      document.querySelectorAll("#themeColorPills .color-pill").forEach(p => {
+        p.classList.toggle("active", p.dataset.theme === currentDesign.theme);
+      });
+      document.querySelectorAll("#logoStylePills .pill-opt").forEach(p => {
+        p.classList.toggle("active", p.dataset.logostyle === currentDesign.logoStyle);
+      });
+      document.getElementById("designEyebrow").value = currentDesign.eyebrow;
+      document.getElementById("designBadge").value = currentDesign.badge;
+      document.getElementById("designSiteTitle").value = currentDesign.siteTitle;
+      document.getElementById("designSiteSub").value = currentDesign.siteSub;
+      document.getElementById("designAdTitle").value = currentDesign.adTitle;
+      document.getElementById("designAdDesc").value = currentDesign.adDesc;
+      document.getElementById("designAdUrl").value = currentDesign.adUrl;
+      applyDesignToDom(currentDesign);
+      syncDesignPreview();
+    }
+
+    document.querySelectorAll("#themeColorPills .color-pill").forEach(p => {
+      p.addEventListener("click", () => {
+        document.querySelectorAll("#themeColorPills .color-pill").forEach(x => x.classList.remove("active"));
+        p.classList.add("active");
+        currentDesign.theme = p.dataset.theme;
+        applyDesignToDom(currentDesign);
+        syncDesignPreview();
+      });
+    });
+
+    document.querySelectorAll("#logoStylePills .pill-opt").forEach(p => {
+      p.addEventListener("click", () => {
+        document.querySelectorAll("#logoStylePills .pill-opt").forEach(x => x.classList.remove("active"));
+        p.classList.add("active");
+        currentDesign.logoStyle = p.dataset.logostyle;
+        syncDesignPreview();
+      });
+    });
+
+    document.getElementById("designLogoFile").addEventListener("change", (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        currentDesign.logoData = reader.result;
+        syncDesignPreview();
+      };
+      reader.readAsDataURL(f);
+    });
+
+    document.getElementById("designLogoReset").addEventListener("click", () => {
+      currentDesign.logoData = "";
+      syncDesignPreview();
+    });
+
+    ["designEyebrow", "designBadge", "designSiteTitle", "designSiteSub", "designAdTitle", "designAdDesc", "designAdUrl"].forEach(id => {
+      document.getElementById(id).addEventListener("input", syncDesignPreview);
+    });
+
+    document.getElementById("designSaveBtn").addEventListener("click", () => {
+      currentDesign.eyebrow = document.getElementById("designEyebrow").value.trim() || DEFAULT_DESIGN.eyebrow;
+      currentDesign.badge = document.getElementById("designBadge").value.trim() || "AD";
+      currentDesign.siteTitle = document.getElementById("designSiteTitle").value.trim() || DEFAULT_DESIGN.siteTitle;
+      currentDesign.siteSub = document.getElementById("designSiteSub").value.trim() || DEFAULT_DESIGN.siteSub;
+      currentDesign.adTitle = document.getElementById("designAdTitle").value.trim() || DEFAULT_DESIGN.adTitle;
+      currentDesign.adDesc = document.getElementById("designAdDesc").value.trim() || DEFAULT_DESIGN.adDesc;
+      currentDesign.adUrl = document.getElementById("designAdUrl").value.trim() || DEFAULT_DESIGN.adUrl;
+      localStorage.setItem("gajwa_site_theme", JSON.stringify(currentDesign));
+      applyDesignToDom(currentDesign);
+      syncDesignPreview();
+      const ok = document.getElementById("designSaveOk");
+      ok.classList.remove("hidden");
+      setTimeout(() => ok.classList.add("hidden"), 2500);
+    });
+
+    document.getElementById("designResetBtn").addEventListener("click", () => {
+      currentDesign = { ...DEFAULT_DESIGN };
+      localStorage.removeItem("gajwa_site_theme");
+      loadDesign();
+    });
+
+    async function syncFromServer() {
+      const api = (window.COUPON_API_URL || "").trim();
+      if (!api) return;
+      try {
+        const res = await fetch(api);
+        const data = await res.json();
+        if (data && data.ok && Array.isArray(data.stores)) {
+          window.__SERVER_STORES__ = data.stores;
+          renderCoupons();
+        }
+      } catch (e) { console.warn("Server sync fallback to local:", e); }
+    }
+
+    async function postToServer(payload) {
+      const api = (window.COUPON_API_URL || "").trim();
+      if (!api) return null;
+      try {
+        const res = await fetch(api, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        return await res.json();
+      } catch (e) { return null; }
+    }
+
+    loadDesign();
+    loadTopAd();
+    renderCoupons();
+    renderDb();
+    syncFromServer();
+  </script>
+</body>
+</html>
