@@ -4,6 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>쿠폰의 정석 · 가좌동·경상대</title>
+  <meta name="description" content="진주 가좌동·경상국립대 학생 제휴 쿠폰 모음" />
+
+  <!-- 홈 화면 바로가기(PWA) -->
+  <meta name="theme-color" content="#0F1E3A" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icon-180.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F1E3A'/%3E%3Crect x='10' y='19' width='44' height='26' rx='6' fill='%23FFFFFF'/%3E%3Ccircle cx='10' cy='32' r='5' fill='%230F1E3A'/%3E%3Ccircle cx='54' cy='32' r='5' fill='%230F1E3A'/%3E%3Crect x='36' y='22' width='2.4' height='5' rx='1.2' fill='%23F59E0B'/%3E%3Crect x='36' y='29.5' width='2.4' height='5' rx='1.2' fill='%23F59E0B'/%3E%3Crect x='36' y='37' width='2.4' height='5' rx='1.2' fill='%23F59E0B'/%3E%3Ccircle cx='46' cy='32' r='3.4' fill='%23FACC15'/%3E%3C/svg%3E" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="쿠폰의 정석" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
   <style>
     :root {
       --ground: #FDE68A;
@@ -823,6 +835,184 @@
       border-color: #0F1E3A;
       color: #fff;
     }
+    /* 홈 화면에 추가(PWA) — 푸터 바로가기 카드 · 설치 안내 창 */
+    .install-card {
+      margin-top: 24px;
+      padding: 18px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #0F1E3A 0%, #1B3668 100%);
+      color: #FFFFFF;
+      box-shadow: 0 10px 24px rgba(15, 30, 58, 0.18);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .install-card-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .install-card-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      flex-shrink: 0;
+      display: block;
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14);
+    }
+    .install-card-copy { min-width: 0; }
+    .install-card-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.4;
+      letter-spacing: -0.01em;
+    }
+    .install-card-desc {
+      margin: 3px 0 0;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.76);
+    }
+    .install-card-btn {
+      appearance: none;
+      border: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      min-height: 48px;
+      padding: 0 20px;
+      border-radius: 999px;
+      background: #FACC15;
+      color: #0F1E3A;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.24);
+      transition: transform 120ms ease-out;
+    }
+    .install-card-btn:active { transform: scale(0.98); }
+    .install-card-btn:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 3px; }
+    .install-card-btn.is-installed,
+    .install-card-btn:disabled {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(250, 204, 21, 0.56);
+      color: #FACC15;
+      box-shadow: none;
+      cursor: default;
+      transform: none;
+    }
+    .install-card-emoji { font-size: 17px; line-height: 1; }
+    @media (min-width: 640px) {
+      .install-card {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 18px 22px;
+      }
+      .install-card-btn { width: auto; flex-shrink: 0; padding: 0 24px; }
+    }
+    html.install-guide-open,
+    html.install-guide-open body { overflow: hidden; }
+    .install-guide {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(11, 23, 46, 0.74);
+      -webkit-backdrop-filter: blur(3px);
+      backdrop-filter: blur(3px);
+    }
+    .install-guide[hidden] { display: none; }
+    .install-guide-card {
+      width: 100%;
+      max-width: 420px;
+      max-height: calc(100vh - 40px);
+      overflow-y: auto;
+      padding: 24px 20px 20px;
+      border-radius: 22px;
+      background: #FFFFFF;
+      color: #111214;
+      box-shadow: 0 30px 70px rgba(7, 26, 51, 0.45);
+    }
+    .install-guide-kicker {
+      margin: 0 0 6px;
+      color: #B45309;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.5;
+      letter-spacing: 0.02em;
+    }
+    .install-guide-title {
+      margin: 0 0 16px;
+      color: #0F1E3A;
+      font-size: 19px;
+      font-weight: 800;
+      line-height: 1.35;
+      letter-spacing: -0.02em;
+    }
+    .install-guide-list {
+      display: grid;
+      gap: 10px;
+      margin: 0 0 18px;
+      padding: 0;
+      list-style: none;
+    }
+    .install-guide-list li {
+      display: grid;
+      gap: 3px;
+      padding: 12px 14px;
+      border: 1px solid #E5E7EB;
+      border-radius: 14px;
+      background: #F9FAFB;
+      color: #374151;
+      font-size: 13.5px;
+      line-height: 1.55;
+    }
+    .install-guide-list li strong {
+      color: #0F1E3A;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .install-guide-list li span { display: block; }
+    .install-guide-list li b { color: #0F1E3A; font-weight: 700; }
+    .guide-key {
+      display: inline-block;
+      padding: 0 6px;
+      border: 1px solid #D1D5DB;
+      border-radius: 6px;
+      background: #FFFFFF;
+      color: #0F1E3A;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+    .install-guide-close {
+      appearance: none;
+      width: 100%;
+      min-height: 48px;
+      border: 0;
+      border-radius: 999px;
+      background: #0F1E3A;
+      color: #FACC15;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+    }
+    .install-guide-close:focus-visible { outline: 3px solid #FACC15; outline-offset: 2px; }
     .hidden { display: none; }
   </style>
 </head>
@@ -1128,10 +1318,38 @@
       </div>
     </section>
 
+    <div class="install-card" id="installCard" aria-label="홈 화면에 추가">
+      <div class="install-card-head">
+        <img class="install-card-icon" src="assets/icon-192.png" alt="쿠폰의 정석 앱 아이콘" width="48" height="48" />
+        <div class="install-card-copy">
+          <p class="install-card-title">폰 홈 화면에 바로가기</p>
+          <p class="install-card-desc">홈 화면에 추가하면 앱처럼 아이콘 한 번으로 쿠폰의 정석이 열립니다.</p>
+        </div>
+      </div>
+      <button type="button" class="install-card-btn" id="installAppBtn">
+        <span class="install-card-emoji" aria-hidden="true">📱</span>
+        <span id="installAppBtnLabel">홈 화면에 추가</span>
+      </button>
+    </div>
+
     <footer class="footer">
       슈퍼맨 공인중개사무소 · 경상남도 진주시 가좌길 82 (1층)<br />
       대표 최상진 · 010-3596-3787 · 등록번호 48170-2026-00034
     </footer>
+  </div>
+
+  <!-- 홈 화면에 추가 안내 (설치 팝업을 지원하지 않는 브라우저용 · 버튼을 누르면 열림) -->
+  <div class="install-guide" id="installGuide" role="dialog" aria-modal="true" aria-labelledby="installGuideTitle" hidden>
+    <div class="install-guide-card">
+      <p class="install-guide-kicker">📱 홈 화면 바로가기</p>
+      <h2 class="install-guide-title" id="installGuideTitle">이 브라우저에서는 이렇게 추가해요</h2>
+      <ol class="install-guide-list">
+        <li><strong>안드로이드 크롬·삼성 인터넷</strong><span>오른쪽 위 <b class="guide-key">⋮</b> 또는 아래 <b class="guide-key">≡</b> 메뉴 → <b>홈 화면에 추가</b></span></li>
+        <li><strong>카카오톡에서 열었다면</strong><span>오른쪽 아래 <b class="guide-key">⋮</b> → <b>다른 브라우저로 열기</b> 후 다시 추가</span></li>
+        <li><strong>아이폰 사파리</strong><span>공유 버튼 <b class="guide-key">□↑</b> → <b>홈 화면에 추가</b></span></li>
+      </ol>
+      <button type="button" class="install-guide-close" id="installGuideClose">확인했어요</button>
+    </div>
   </div>
 
   <!-- 쿠폰 받기 시트 -->
@@ -1911,6 +2129,92 @@
     renderCoupons();
     renderDb();
     syncFromServer();
+  </script>
+  <script>
+    // 홈 화면에 추가(PWA): 설치 팝업이 있으면 팝업을 실행, 없으면 3줄 안내 창을 엽니다.
+    (function () {
+      var btn = document.getElementById("installAppBtn");
+      var label = document.getElementById("installAppBtnLabel");
+      var guide = document.getElementById("installGuide");
+      var closeBtn = document.getElementById("installGuideClose");
+      if (!btn || !label) return;
+
+      var deferredPrompt = null;
+
+      function isStandalone() {
+        return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
+          window.navigator.standalone === true;
+      }
+
+      function markInstalled() {
+        btn.classList.add("is-installed");
+        btn.disabled = true;
+        label.textContent = "홈 화면에 추가됨";
+      }
+
+      function openGuide() {
+        if (!guide) return;
+        guide.hidden = false;
+        document.documentElement.classList.add("install-guide-open");
+        if (closeBtn) closeBtn.focus();
+      }
+
+      function closeGuide() {
+        if (!guide || guide.hidden) return;
+        guide.hidden = true;
+        document.documentElement.classList.remove("install-guide-open");
+        btn.focus();
+      }
+
+      // 크롬·엣지·삼성 인터넷이 설치 팝업을 쓸 수 있을 때 알려 주는 이벤트
+      window.addEventListener("beforeinstallprompt", function (event) {
+        event.preventDefault();
+        deferredPrompt = event;
+      });
+
+      // 이미 홈 화면에서 앱처럼 열고 있거나, 방금 설치를 마친 경우
+      window.addEventListener("appinstalled", function () {
+        deferredPrompt = null;
+        markInstalled();
+      });
+      if (isStandalone()) markInstalled();
+
+      btn.addEventListener("click", function () {
+        if (isStandalone() || btn.disabled) return;
+
+        if (deferredPrompt) {
+          var promptEvent = deferredPrompt;
+          deferredPrompt = null;
+          promptEvent.prompt();
+          if (promptEvent.userChoice && promptEvent.userChoice.then) {
+            promptEvent.userChoice.then(function (choice) {
+              if (choice && choice.outcome === "accepted") markInstalled();
+            }).catch(function () {});
+          }
+          return;
+        }
+
+        // 설치 팝업을 지원하지 않는 브라우저(삼성 인터넷 수동 메뉴, iOS 사파리, 카카오톡 인앱 등)
+        openGuide();
+      });
+
+      if (closeBtn) closeBtn.addEventListener("click", closeGuide);
+      if (guide) {
+        guide.addEventListener("click", function (event) {
+          if (event.target === guide) closeGuide();
+        });
+      }
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && guide && !guide.hidden) closeGuide();
+      });
+    })();
+
+    // 서비스워커 등록 (홈 화면 추가·오프라인 조건)
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("./sw.js").catch(function () {});
+      });
+    }
   </script>
 </body>
 </html>
