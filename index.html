@@ -1461,6 +1461,65 @@
     let searchQuery = "";
     let activeStoreId = null;
 
+    // 사진 없는 가게 카드에 까는 기본 이미지 (저장소 안 인라인 SVG · 외부 요청 없음)
+    const DEFAULT_STORE_IMG_ICONS = {
+      cafe: '<path d="M38 44h42v14a21 21 0 0 1-42 0z" fill="#FFFFFF"/><path d="M80 49h7a9 9 0 0 1 0 18h-7"/><path d="M34 82h52"/><path d="M52 34c-3-4 3-7 0-12"/><path d="M68 34c-3-4 3-7 0-12"/>',
+      food: '<path d="M34 58h60a30 30 0 0 1-60 0z" fill="#FFFFFF"/><path d="M42 58c0-14 44-14 44 0" fill="#FFFFFF"/><path d="M50 36c-3-4 3-7 0-12"/><path d="M64 34c-3-4 3-7 0-12"/><path d="M78 36c-3-4 3-7 0-12"/>',
+      chicken: '<path d="M30 38q34-14 68 0L64 88z" fill="#FFFFFF"/><circle cx="52" cy="48" r="4.5" fill="#F59E0B" stroke="none"/><circle cx="72" cy="46" r="4.5" fill="#F59E0B" stroke="none"/><circle cx="62" cy="66" r="4.5" fill="#F59E0B" stroke="none"/>',
+      snack: '<path d="M32 62h64a32 32 0 0 1-64 0z" fill="#FFFFFF"/><path d="M42 62c4-6 8-6 12 0s8 6 12 0" stroke-width="3"/><path d="M74 24l-22 34"/><path d="M84 28l-24 32"/>',
+      living: '<path d="M38 48h52l6 42H32z" fill="#FFFFFF"/><path d="M50 48a14 14 0 0 1 28 0"/>',
+      night: '<rect x="42" y="42" width="38" height="46" rx="6" fill="#FFFFFF"/><path d="M80 52h7a9 9 0 0 1 0 18h-7"/><path d="M42 42c0-8 8-10 12-6 3-7 14-7 17 0 6-3 11 0 11 6z" fill="#FFFFFF"/><path d="M53 56v18" stroke-width="3"/><path d="M68 56v18" stroke-width="3"/>',
+      welcome: '<path d="M32 60 64 34l32 26"/><path d="M42 56v32h44V56" fill="#FFFFFF"/><path d="M57 88V66h14v22" fill="#FDE68A"/>',
+      general: '<path d="M30 50 36 34h56l6 16z" fill="#FFFFFF"/><path d="M34 50v36h60V50"/><path d="M56 86V64h16v22" fill="#FDE68A"/><path d="M46 34v16" stroke-width="3"/><path d="M58 34v16" stroke-width="3"/><path d="M70 34v16" stroke-width="3"/><path d="M82 34v16" stroke-width="3"/>'
+    };
+    const DEFAULT_STORE_IMG_LABELS = {
+      cafe: "카페·디저트",
+      food: "식당·한식",
+      chicken: "치킨·피자",
+      snack: "중식·분식",
+      living: "생활·편의",
+      night: "야식·주점",
+      welcome: "자취 웰컴팩",
+      general: ""
+    };
+    const DEFAULT_STORE_IMG_CACHE = {};
+
+    function defaultStoreImageKey(cat) {
+      const c = String(cat || "").replace(/\s+/g, "");
+      if (!c) return "general";
+      if (c.includes("자취") || c.includes("웰컴")) return "welcome";
+      if (c.includes("카페") || c.includes("디저트")) return "cafe";
+      if (c.includes("치킨") || c.includes("피자")) return "chicken";
+      if (c.includes("중식") || c.includes("분식")) return "snack";
+      if (c.includes("주점") || (c.includes("야식") && !c.includes("식당"))) return "night";
+      if (c.includes("식당") || c.includes("한식")) return "food";
+      if (c.includes("생활") || c.includes("편의")) return "living";
+      return "general";
+    }
+
+    function defaultStoreImage(cat) {
+      const key = defaultStoreImageKey(cat);
+      if (!DEFAULT_STORE_IMG_CACHE[key]) {
+        const label = DEFAULT_STORE_IMG_LABELS[key];
+        const svg =
+          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">' +
+            '<rect width="128" height="128" fill="#FDE68A"/>' +
+            '<circle cx="64" cy="52" r="42" fill="#FEF3C7"/>' +
+            '<g fill="none" stroke="#0F1E3A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">' +
+              DEFAULT_STORE_IMG_ICONS[key] +
+            '</g>' +
+            '<text x="64" y="116" text-anchor="middle" font-family="Pretendard, Apple SD Gothic Neo, sans-serif" font-size="16" font-weight="700" fill="#0F1E3A" fill-opacity="0.5">' +
+              (label || "기본 이미지") +
+            '</text>' +
+          '</svg>';
+        DEFAULT_STORE_IMG_CACHE[key] = {
+          src: "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg),
+          alt: label ? label + " 가게 기본 이미지" : "가게 기본 이미지"
+        };
+      }
+      return DEFAULT_STORE_IMG_CACHE[key];
+    }
+
     function getCustomStores() {
       const list = [];
       for (let i = 0; i < localStorage.length; i++) {
@@ -1533,6 +1592,7 @@
         } else if (isSoldOut) {
           badgeHtml = '<span class="hot-tag" style="margin-top:0;">선착순 마감</span>';
         }
+        const defaultImg = defaultStoreImage(s.cat);
         return `
           <article class="card ${usedAt ? 'is-used' : ''}">
             <div class="card-top">
@@ -1543,7 +1603,7 @@
             </div>
             <div class="card-mid">
               <div class="store-thumb">
-                ${s.photo ? `<img src="${s.photo}" alt="${s.name}" />` : '<span>가게<br>사진</span>'}
+                ${s.photo ? `<img src="${s.photo}" alt="${s.name}" />` : `<img class="default-thumb" src="${defaultImg.src}" alt="${defaultImg.alt}" />`}
               </div>
               <div class="store-info-right">
                 <h3 class="store-name">${s.name}</h3>
