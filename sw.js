@@ -3,7 +3,7 @@
      가로채지 않고 그대로 통과시킵니다.
    - 같은 주소(origin)의 GET 요청만 네트워크 우선(network-first)으로 처리해
      항상 최신 index.html 을 보여 주고, 오프라인일 때만 마지막 캐시를 씁니다. */
-const CACHE_NAME = 'coupon-gajwa-v3';
+const CACHE_NAME = 'coupon-gajwa-v4';
 
 self.addEventListener('install', function () {
   self.skipWaiting();
