@@ -537,27 +537,50 @@
       opacity: 0;
       overflow: hidden;
     }
-    .photo-add-btn {
+    .photo-slot {
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 3px;
       width: 100%;
-      min-height: 52px;
-      border-radius: 14px;
-      border: 1.5px dashed rgba(15, 30, 58, 0.28);
-      background: var(--fill);
-      color: var(--text);
-      font-size: 14px;
-      font-weight: 700;
+      aspect-ratio: 1 / 1;
+      border-radius: 10px;
+      border: 2px solid #64748B;
+      background: #FFFFFF;
+      color: #64748B;
       cursor: pointer;
       user-select: none;
       -webkit-tap-highlight-color: transparent;
-      transition: transform 120ms ease-out;
+      transition: transform 120ms ease-out, background 120ms ease-out;
     }
-    .photo-add-btn:active { transform: scale(0.98); }
-    .photo-add-btn:focus-within { box-shadow: 0 0 0 2px var(--key); }
-    .photo-add-icon { font-size: 18px; line-height: 1; }
+    .photo-slot:active { transform: scale(0.97); background: #F1F5F9; }
+    .photo-slot:focus-within { outline: 2px solid #64748B; outline-offset: 2px; }
+    .photo-slot-icons {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      line-height: 1;
+    }
+    .photo-slot-cam { width: 15px; height: 15px; display: none; }
+    .photo-slot.is-empty .photo-slot-cam { display: block; }
+    .photo-slot-plus {
+      font-family: inherit;
+      font-size: 28px;
+      font-weight: 400;
+      line-height: 1;
+      color: #64748B;
+      margin-top: -2px;
+    }
+    .photo-slot-count {
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: 0.2px;
+      color: #64748B;
+      font-variant-numeric: tabular-nums;
+    }
     .photo-note {
       margin-top: 8px;
       font-size: 12px;
@@ -1431,10 +1454,6 @@
         <div class="form-group">
           <label class="form-label" for="ownerPhoto">9. 가게 사진 (최대 5장 · 선택)</label>
           <input class="owner-photo-input" id="ownerPhoto" type="file" accept="image/*" multiple />
-          <label class="photo-add-btn" for="ownerPhoto" id="ownerPhotoBtn">
-            <span class="photo-add-icon" aria-hidden="true">📷</span>
-            <span id="ownerPhotoBtnText">갤러리에서 사진 추가 (0/5)</span>
-          </label>
           <div class="photo-note" id="ownerPhotoNote" role="status"></div>
           <div class="photo-preview" id="ownerPhotoPreview"></div>
         </div>
@@ -2310,15 +2329,26 @@
 
     function renderOwnerPhotoPreview() {
       const wrap = document.getElementById("ownerPhotoPreview");
-      wrap.innerHTML = pendingOwnerPhotos.map(function (src, i) {
+      const count = pendingOwnerPhotos.length;
+      const items = pendingOwnerPhotos.map(function (src, i) {
         return '<div class="photo-item">' +
           '<img src="' + src + '" alt="선택한 가게 사진 ' + (i + 1) + '" />' +
           '<button type="button" class="photo-remove" onclick="removeOwnerPhoto(' + i + ')" aria-label="사진 ' + (i + 1) + ' 삭제">×</button>' +
         '</div>';
       }).join("");
-      document.getElementById("ownerPhotoBtnText").textContent =
-        "갤러리에서 사진 추가 (" + pendingOwnerPhotos.length + "/" + OWNER_PHOTO_MAX + ")";
+      const slot = count < OWNER_PHOTO_MAX
+        ? '<label class="photo-slot' + (count === 0 ? " is-empty" : "") + '" for="ownerPhoto" id="ownerPhotoSlot" aria-label="사진 추가 (' + count + '/' + OWNER_PHOTO_MAX + ')">' +
+            '<span class="photo-slot-icons" aria-hidden="true">' +
+              '<svg class="photo-slot-cam" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5h3l1.5-2h7L17 8.5h3a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H4a1.5 1.5 0 0 1-1.5-1.5v-8A1.5 1.5 0 0 1 4 8.5z"/><circle cx="12" cy="13.5" r="3.2"/></svg>' +
+              '<span class="photo-slot-plus">+</span>' +
+            '</span>' +
+            '<span class="photo-slot-count" id="ownerPhotoSlotCount">' + count + '/' + OWNER_PHOTO_MAX + '</span>' +
+          '</label>'
+        : "";
+      wrap.innerHTML = items + slot;
+      wrap.classList.toggle("is-full", count >= OWNER_PHOTO_MAX);
     }
+    renderOwnerPhotoPreview();
 
     function removeOwnerPhoto(index) {
       if (index < 0 || index >= pendingOwnerPhotos.length) return;
@@ -2342,7 +2372,8 @@
         const use = imageFiles.slice(0, remaining);
         const over = imageFiles.length - use.length;
         if (use.length) {
-          document.getElementById("ownerPhotoBtnText").textContent = "사진 준비 중... (" + pendingOwnerPhotos.length + "/" + OWNER_PHOTO_MAX + ")";
+          const slotCountEl = document.getElementById("ownerPhotoSlotCount");
+          if (slotCountEl) slotCountEl.textContent = "…";
           for (const file of use) {
             const dataUrl = await resizeOwnerPhoto(file);
             if (dataUrl && pendingOwnerPhotos.length < OWNER_PHOTO_MAX) pendingOwnerPhotos.push(dataUrl);
