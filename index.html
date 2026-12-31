@@ -246,6 +246,7 @@
       margin-top: 10px;
     }
     .store-thumb {
+      position: relative;
       width: 64px;
       height: 64px;
       border-radius: 12px;
@@ -259,13 +260,40 @@
       font-size: 11px;
       font-weight: 600;
       text-align: center;
+      border: 0;
+      padding: 0;
+      font-family: inherit;
+      cursor: pointer;
+      -webkit-appearance: none;
+      appearance: none;
+      transition: transform 120ms ease-out;
     }
+    .store-thumb:active { transform: scale(0.96); }
+    .store-thumb:focus-visible { outline: 2px solid var(--key); outline-offset: 2px; }
     .store-thumb img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
+    .store-thumb .thumb-count {
+      position: absolute;
+      right: 4px;
+      bottom: 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 2px 5px 2px 4px;
+      border-radius: 999px;
+      background: rgba(15, 30, 58, 0.82);
+      color: #FFFFFF;
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: 0;
+      pointer-events: none;
+    }
+    .store-thumb .thumb-count svg { display: block; }
     .store-info-right {
       flex: 1;
       min-width: 0;
@@ -498,6 +526,257 @@
       font-size: 13px;
       font-weight: 600;
       color: var(--green);
+    }
+
+    /* ── 사장님 등록: 갤러리에서 사진 추가(최대 5장) ── */
+    .owner-photo-input {
+      position: absolute;
+      left: -9999px;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      overflow: hidden;
+    }
+    .photo-add-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      min-height: 52px;
+      border-radius: 14px;
+      border: 1.5px dashed rgba(15, 30, 58, 0.28);
+      background: var(--fill);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 120ms ease-out;
+    }
+    .photo-add-btn:active { transform: scale(0.98); }
+    .photo-add-btn:focus-within { box-shadow: 0 0 0 2px var(--key); }
+    .photo-add-icon { font-size: 18px; line-height: 1; }
+    .photo-note {
+      margin-top: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--red);
+      line-height: 1.4;
+    }
+    .photo-note:empty { display: none; }
+    .photo-preview {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .photo-preview:empty { display: none; }
+    .photo-item { position: relative; }
+    .photo-item img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 10px;
+      display: block;
+      background: var(--fill);
+    }
+    .photo-remove {
+      position: absolute;
+      top: -7px;
+      right: -7px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid var(--card);
+      background: #0F1E3A;
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      font-family: inherit;
+    }
+    .photo-remove:active { transform: scale(0.92); }
+
+    /* ── 가게 사진 갤러리 (당근 상세 스타일: 가로 꽉 찬 큰 사진 + 우하단 1 / N 캡슐) ── */
+    .gallery-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(0, 0, 0, 0.62);
+      display: none;
+      align-items: stretch;
+      justify-content: center;
+      padding: 0;
+    }
+    .gallery-backdrop.open { display: flex; }
+    .gallery-panel {
+      width: 100%;
+      height: 100%;
+      max-height: 100dvh;
+      background: var(--card);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+    .gallery-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      max-height: 55vh;
+      flex: 0 0 auto;
+      background: #0B0D12;
+      overflow: hidden;
+      touch-action: pan-y;
+    }
+    .gallery-stage img.gallery-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+    .gallery-topbtn {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 0;
+      background: rgba(0, 0, 0, 0.45);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 3;
+      padding: 0;
+    }
+    .gallery-topbtn:active { transform: scale(0.94); }
+    .gallery-counter {
+      position: absolute;
+      right: 14px;
+      bottom: 14px;
+      z-index: 3;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.58);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.3;
+      letter-spacing: 0.01em;
+      pointer-events: none;
+    }
+    .gallery-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 0;
+      background: rgba(0, 0, 0, 0.42);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 3;
+      padding: 0;
+    }
+    .gallery-nav.prev { left: 10px; }
+    .gallery-nav.next { right: 10px; }
+    .gallery-nav:active { transform: translateY(-50%) scale(0.94); }
+    .gallery-counter[hidden],
+    .gallery-topbtn[hidden],
+    .gallery-nav[hidden],
+    .gallery-empty[hidden],
+    .gallery-dots[hidden],
+    .gallery-stage img.gallery-img[hidden] { display: none; }
+    .gallery-empty {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: linear-gradient(180deg, #FEF3C7 0%, #FDE68A 100%);
+      padding: 20px;
+      text-align: center;
+    }
+    .gallery-empty img { width: 96px; height: 96px; border-radius: 22px; display: block; }
+    .gallery-empty p { margin: 0; font-size: 14px; font-weight: 600; color: #0F1E3A; }
+    .gallery-sheet {
+      flex: 1 1 auto;
+      background: var(--card);
+      padding: 14px 18px calc(20px + env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .gallery-dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 10px;
+      margin-bottom: 4px;
+    }
+    .gallery-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(15, 30, 58, 0.2);
+      transition: width 160ms ease, background 160ms ease;
+    }
+    .gallery-dot.active { width: 18px; background: #0F1E3A; }
+    .gallery-cat { font-size: 12px; font-weight: 600; color: var(--quiet); }
+    .gallery-name { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.25; }
+    .gallery-addr { font-size: 13px; color: var(--quiet); line-height: 1.45; }
+    .gallery-benefit {
+      margin-top: 6px;
+      padding: 13px 14px;
+      border-radius: 14px;
+      background: var(--fill);
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+    .gallery-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .gallery-actions .btn { margin-top: 0; }
+    .gallery-actions .gallery-claim-btn { flex: 1 1 auto; }
+    .gallery-actions .gallery-close-btn { flex: 0 0 auto; min-width: 88px; width: auto; padding: 0 16px; }
+    .gallery-actions .btn[hidden] { display: none; }
+
+    @media (min-width: 640px) {
+      .gallery-backdrop {
+        align-items: center;
+        padding: 24px;
+      }
+      .gallery-panel {
+        width: min(92vw, 560px);
+        height: auto;
+        max-height: 92vh;
+        border-radius: 22px;
+        overflow: hidden;
+        box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+      }
+      .gallery-stage { max-height: 56vh; }
     }
 
     .sheet-backdrop {
@@ -1150,8 +1429,14 @@
           <input class="input" id="ownerLimit" type="number" min="1" placeholder="예: 10 (비워두면 무제한)" />
         </div>
         <div class="form-group">
-          <label class="form-label" for="ownerPhoto">9. 가게 사진 (선택)</label>
-          <input class="input" id="ownerPhoto" type="file" accept="image/*" style="padding-top:10px;" />
+          <label class="form-label" for="ownerPhoto">9. 가게 사진 (최대 5장 · 선택)</label>
+          <input class="owner-photo-input" id="ownerPhoto" type="file" accept="image/*" multiple />
+          <label class="photo-add-btn" for="ownerPhoto" id="ownerPhotoBtn">
+            <span class="photo-add-icon" aria-hidden="true">📷</span>
+            <span id="ownerPhotoBtnText">갤러리에서 사진 추가 (0/5)</span>
+          </label>
+          <div class="photo-note" id="ownerPhotoNote" role="status"></div>
+          <div class="photo-preview" id="ownerPhotoPreview"></div>
         </div>
 
         <label class="check-row">
@@ -1352,6 +1637,40 @@
     </div>
   </div>
 
+  <!-- 가게 사진 갤러리 (썸네일 클릭 → 전체 화면 · 당근 상세 스타일) -->
+  <div class="gallery-backdrop" id="galleryModal" role="dialog" aria-modal="true" aria-labelledby="galleryTitle">
+    <div class="gallery-panel">
+      <div class="gallery-stage" id="galleryStage">
+        <img class="gallery-img" id="galleryImg" src="" alt="" hidden />
+        <div class="gallery-empty" id="galleryEmpty" hidden>
+          <img id="galleryEmptyImg" src="" alt="" />
+          <p>아직 등록된 매장 사진이 없어요</p>
+        </div>
+        <button type="button" class="gallery-topbtn" id="galleryClose" aria-label="사진 닫기">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+        <span class="gallery-counter" id="galleryCounter" aria-live="polite">1 / 1</span>
+        <button type="button" class="gallery-nav prev" id="galleryPrev" aria-label="이전 사진" hidden>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <button type="button" class="gallery-nav next" id="galleryNext" aria-label="다음 사진" hidden>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+      <div class="gallery-sheet">
+        <div class="gallery-dots" id="galleryDots" hidden></div>
+        <div class="gallery-cat" id="galleryCat"></div>
+        <h2 class="gallery-name" id="galleryTitle"></h2>
+        <div class="gallery-addr" id="galleryAddr"></div>
+        <div class="gallery-benefit" id="galleryBenefit"></div>
+        <div class="gallery-actions">
+          <button type="button" class="btn gallery-claim-btn" id="galleryClaimBtn">쿠폰 받기</button>
+          <button type="button" class="btn secondary gallery-close-btn" id="galleryCloseBtn">닫기</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- 쿠폰 받기 시트 -->
   <div class="sheet-backdrop" id="claimSheet">
     <div class="sheet" role="dialog" aria-modal="true">
@@ -1435,7 +1754,21 @@
       }
     }
 
+    function escHtml(v) {
+      return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) {
+        return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c];
+      });
+    }
+
+    // 가게 사진 배열(최대 5장) — 서버 photos/photo · 로컬 저장소 photo 모두 같은 모양으로 읽는다
+    function storePhotos(s) {
+      if (!s) return [];
+      const list = Array.isArray(s.photos) ? s.photos : (s.photo ? [s.photo] : []);
+      return list.filter(function (u) { return typeof u === "string" && u; }).slice(0, 5);
+    }
+
     function mapServerStore(s) {
+      const photos = storePhotos(s);
       return {
         id: String(s.id),
         cat: s.cat || "",
@@ -1446,7 +1779,9 @@
         limit: Number(s.quota || 0),
         issued: Number(s.issued || 0),
         createdDate: toKrDateStr(s.regDate),
-        isServer: true
+        isServer: true,
+        photos: photos,
+        photo: photos.length ? photos[0] : ""
       };
     }
 
@@ -1483,6 +1818,7 @@
       general: ""
     };
     const DEFAULT_STORE_IMG_CACHE = {};
+    const THUMB_CAMERA_SVG = '<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></svg>';
 
     function defaultStoreImageKey(cat) {
       const c = String(cat || "").replace(/\s+/g, "");
@@ -1547,7 +1883,10 @@
     }
 
     function getAllStores() {
-      const custom = getCustomStores().sort((a, b) => (b.ts || 0) - (a.ts || 0));
+      const custom = getCustomStores().sort((a, b) => (b.ts || 0) - (a.ts || 0)).map(s => {
+        const photos = storePhotos(s);
+        return { ...s, photos: photos, photo: photos.length ? photos[0] : "" };
+      });
       const server = (Array.isArray(window.__SERVER_STORES__) ? window.__SERVER_STORES__ : []).map(mapServerStore);
       const seen = new Set();
       const merged = [];
@@ -1593,6 +1932,13 @@
           badgeHtml = '<span class="hot-tag" style="margin-top:0;">선착순 마감</span>';
         }
         const defaultImg = defaultStoreImage(s.cat);
+        const sPhotos = storePhotos(s);
+        const mainPhoto = sPhotos[0] || "";
+        const thumbBadge = sPhotos.length > 1 ? `<span class="thumb-count" aria-hidden="true">${THUMB_CAMERA_SVG}${sPhotos.length}</span>` : "";
+        const thumbLabel = sPhotos.length ? `${s.name} 사진 ${sPhotos.length}장 보기` : `${s.name} 가게 사진 안내 보기`;
+        const thumbInner = mainPhoto
+          ? `<img src="${escHtml(mainPhoto)}" alt="${escHtml(s.name)}" loading="lazy" onerror="this.onerror=null;this.src='${defaultImg.src}';this.classList.add('default-thumb');" />${thumbBadge}`
+          : `<img class="default-thumb" src="${defaultImg.src}" alt="${defaultImg.alt}" />${thumbBadge}`;
         return `
           <article class="card ${usedAt ? 'is-used' : ''}">
             <div class="card-top">
@@ -1602,9 +1948,7 @@
               ${badgeHtml}
             </div>
             <div class="card-mid">
-              <div class="store-thumb">
-                ${s.photo ? `<img src="${s.photo}" alt="${s.name}" />` : `<img class="default-thumb" src="${defaultImg.src}" alt="${defaultImg.alt}" />`}
-              </div>
+              <button type="button" class="store-thumb" onclick="openGallery('${s.id}')" aria-label="${escHtml(thumbLabel)}">${thumbInner}</button>
               <div class="store-info-right">
                 <h3 class="store-name">${s.name}</h3>
                 <div class="meta" style="margin-top:6px;">
@@ -1729,6 +2073,146 @@
     document.getElementById("sheetCloseBtn").addEventListener("click", closeClaim);
     document.getElementById("sheetDoneClose").addEventListener("click", closeClaim);
 
+    // ── 가게 사진 갤러리 (카드 썸네일 클릭 → 전체 화면 라이트박스) ──
+    let galleryStoreId = null;
+    let galleryPhotos = [];
+    let galleryIndex = 0;
+    let galleryTouchStartX = null;
+    let galleryTouchStartY = null;
+    let galleryPrevBodyOverflow = "";
+
+    function openGallery(storeId) {
+      const store = getAllStores().find(s => s.id === storeId);
+      if (!store) return;
+      galleryStoreId = storeId;
+      galleryPhotos = storePhotos(store);
+      galleryIndex = 0;
+
+      const modal = document.getElementById("galleryModal");
+      const isOpen = modal.classList.contains("open");
+
+      document.getElementById("galleryTitle").textContent = store.name || "";
+      const catEl = document.getElementById("galleryCat");
+      const catLabel = [store.cat || "", store.isSample ? "샘플" : ""].filter(Boolean).join(" · ");
+      catEl.textContent = catLabel;
+      catEl.style.display = catLabel ? "" : "none";
+      document.getElementById("galleryAddr").textContent = store.addr || "";
+      document.getElementById("galleryBenefit").textContent = store.benefit || "";
+
+      const img = document.getElementById("galleryImg");
+      const emptyBox = document.getElementById("galleryEmpty");
+      const emptyImg = document.getElementById("galleryEmptyImg");
+      const counter = document.getElementById("galleryCounter");
+      const prevBtn = document.getElementById("galleryPrev");
+      const nextBtn = document.getElementById("galleryNext");
+      const dots = document.getElementById("galleryDots");
+      const claimBtn = document.getElementById("galleryClaimBtn");
+
+      if (galleryPhotos.length) {
+        img.hidden = false;
+        emptyBox.hidden = true;
+        counter.hidden = false;
+        prevBtn.hidden = galleryPhotos.length < 2;
+        nextBtn.hidden = galleryPhotos.length < 2;
+        dots.hidden = galleryPhotos.length < 2;
+        dots.innerHTML = galleryPhotos.map(function (_, i) {
+          return '<span class="gallery-dot' + (i === 0 ? " active" : "") + '"></span>';
+        }).join("");
+      } else {
+        const defaultImg = defaultStoreImage(store.cat);
+        img.hidden = true;
+        img.removeAttribute("src");
+        emptyBox.hidden = false;
+        emptyImg.src = defaultImg.src;
+        emptyImg.alt = defaultImg.alt;
+        counter.hidden = true;
+        prevBtn.hidden = true;
+        nextBtn.hidden = true;
+        dots.hidden = true;
+        dots.innerHTML = "";
+      }
+
+      const claimed = isClaimed(store.id);
+      const usedAt = getUsedTime(store.id);
+      claimBtn.textContent = usedAt ? "사용 완료" : (claimed ? "내 쿠폰 보기" : "쿠폰 받기");
+      claimBtn.disabled = !!usedAt;
+
+      renderGallerySlide();
+
+      if (!isOpen) {
+        galleryPrevBodyOverflow = document.body.style.overflow;
+        document.body.style.overflow = "hidden";
+        modal.classList.add("open");
+      }
+      // 다음 사진 미리 받기
+      galleryPhotos.slice(1).forEach(function (u) { const pre = new Image(); pre.src = u; });
+    }
+
+    function renderGallerySlide() {
+      if (!galleryPhotos.length) return;
+      const n = galleryPhotos.length;
+      galleryIndex = ((galleryIndex % n) + n) % n;
+      const img = document.getElementById("galleryImg");
+      const title = document.getElementById("galleryTitle").textContent;
+      img.src = galleryPhotos[galleryIndex];
+      img.alt = title + " 사진 " + (galleryIndex + 1);
+      document.getElementById("galleryCounter").textContent = (galleryIndex + 1) + " / " + n;
+      document.querySelectorAll("#galleryDots .gallery-dot").forEach(function (d, i) {
+        d.classList.toggle("active", i === galleryIndex);
+      });
+    }
+
+    function galleryGo(delta) {
+      if (galleryPhotos.length < 2) return;
+      galleryIndex += delta;
+      renderGallerySlide();
+    }
+
+    function closeGallery() {
+      const modal = document.getElementById("galleryModal");
+      if (!modal.classList.contains("open")) return;
+      modal.classList.remove("open");
+      document.body.style.overflow = galleryPrevBodyOverflow || "";
+      galleryStoreId = null;
+    }
+
+    function claimFromGallery() {
+      const id = galleryStoreId;
+      closeGallery();
+      if (id) openClaim(id);
+    }
+
+    document.getElementById("galleryClose").addEventListener("click", closeGallery);
+    document.getElementById("galleryCloseBtn").addEventListener("click", closeGallery);
+    document.getElementById("galleryPrev").addEventListener("click", function () { galleryGo(-1); });
+    document.getElementById("galleryNext").addEventListener("click", function () { galleryGo(1); });
+    document.getElementById("galleryClaimBtn").addEventListener("click", claimFromGallery);
+    document.getElementById("galleryModal").addEventListener("click", function (e) {
+      if (e.target === this) closeGallery();
+    });
+    document.getElementById("galleryStage").addEventListener("touchstart", function (e) {
+      const t = e.touches && e.touches[0];
+      if (!t) return;
+      galleryTouchStartX = t.clientX;
+      galleryTouchStartY = t.clientY;
+    }, { passive: true });
+    document.getElementById("galleryStage").addEventListener("touchend", function (e) {
+      if (galleryTouchStartX === null) return;
+      const t = e.changedTouches && e.changedTouches[0];
+      const dx = t ? t.clientX - galleryTouchStartX : 0;
+      const dy = t ? t.clientY - galleryTouchStartY : 0;
+      galleryTouchStartX = null;
+      galleryTouchStartY = null;
+      if (Math.abs(dx) < 40 || Math.abs(dx) <= Math.abs(dy)) return;
+      galleryGo(dx < 0 ? 1 : -1);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (!document.getElementById("galleryModal").classList.contains("open")) return;
+      if (e.key === "Escape") { closeGallery(); return; }
+      if (e.key === "ArrowLeft") galleryGo(-1);
+      if (e.key === "ArrowRight") galleryGo(1);
+    });
+
     document.getElementById("stuSubmitBtn").addEventListener("click", async () => {
       const name = document.getElementById("stuName").value.trim();
       const phone = document.getElementById("stuPhone").value.trim();
@@ -1786,28 +2270,96 @@
       if (useServerIssue) syncFromServer();
     });
 
-    let pendingOwnerPhoto = "";
-    document.getElementById("ownerPhoto").addEventListener("change", (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) { pendingOwnerPhoto = ""; return; }
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        const img = new Image();
-        img.onload = () => {
-          const canvas = document.createElement("canvas");
-          const size = 180;
-          canvas.width = size;
-          canvas.height = size;
-          const ctx = canvas.getContext("2d");
-          const minSide = Math.min(img.width, img.height);
-          const sx = (img.width - minSide) / 2;
-          const sy = (img.height - minSide) / 2;
-          ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
-          pendingOwnerPhoto = canvas.toDataURL("image/jpeg", 0.72);
+    // ── 사장님 등록: 가게 사진 최대 5장 (갤러리 멀티 선택 → 누적 → 미리보기/개별 삭제) ──
+    const OWNER_PHOTO_MAX = 5;
+    const OWNER_PHOTO_MAX_SIDE = 900;
+    const OWNER_PHOTO_JPEG_QUALITY = 0.78;
+    let pendingOwnerPhotos = [];
+    let ownerPhotoBusy = false;
+
+    function resizeOwnerPhoto(file) {
+      return new Promise(function (resolve) {
+        if (!file) return resolve(null);
+        const reader = new FileReader();
+        reader.onerror = function () { resolve(null); };
+        reader.onload = function (ev) {
+          const img = new Image();
+          img.onerror = function () { resolve(null); };
+          img.onload = function () {
+            const w = img.naturalWidth || img.width;
+            const h = img.naturalHeight || img.height;
+            if (!w || !h) return resolve(null);
+            const scale = Math.min(1, OWNER_PHOTO_MAX_SIDE / Math.max(w, h));
+            const cw = Math.max(1, Math.round(w * scale));
+            const ch = Math.max(1, Math.round(h * scale));
+            const canvas = document.createElement("canvas");
+            canvas.width = cw;
+            canvas.height = ch;
+            const ctx = canvas.getContext("2d");
+            ctx.fillStyle = "#FFFFFF";
+            ctx.fillRect(0, 0, cw, ch);
+            ctx.drawImage(img, 0, 0, cw, ch);
+            try { resolve(canvas.toDataURL("image/jpeg", OWNER_PHOTO_JPEG_QUALITY)); }
+            catch (err) { resolve(null); }
+          };
+          img.src = ev.target.result;
         };
-        img.src = ev.target.result;
-      };
-      reader.readAsDataURL(file);
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function renderOwnerPhotoPreview() {
+      const wrap = document.getElementById("ownerPhotoPreview");
+      wrap.innerHTML = pendingOwnerPhotos.map(function (src, i) {
+        return '<div class="photo-item">' +
+          '<img src="' + src + '" alt="선택한 가게 사진 ' + (i + 1) + '" />' +
+          '<button type="button" class="photo-remove" onclick="removeOwnerPhoto(' + i + ')" aria-label="사진 ' + (i + 1) + ' 삭제">×</button>' +
+        '</div>';
+      }).join("");
+      document.getElementById("ownerPhotoBtnText").textContent =
+        "갤러리에서 사진 추가 (" + pendingOwnerPhotos.length + "/" + OWNER_PHOTO_MAX + ")";
+    }
+
+    function removeOwnerPhoto(index) {
+      if (index < 0 || index >= pendingOwnerPhotos.length) return;
+      pendingOwnerPhotos.splice(index, 1);
+      document.getElementById("ownerPhotoNote").textContent = "";
+      renderOwnerPhotoPreview();
+    }
+
+    document.getElementById("ownerPhoto").addEventListener("change", async function (e) {
+      const picked = Array.from(e.target.files || []);
+      e.target.value = ""; // 같은 사진을 지웠다 다시 골라도 change가 다시 오도록 항상 비운다
+      if (!picked.length || ownerPhotoBusy) return;
+      ownerPhotoBusy = true;
+      const note = document.getElementById("ownerPhotoNote");
+      try {
+        const imageFiles = picked.filter(function (f) {
+          return (f && f.type && f.type.indexOf("image/") === 0) || /\.(jpe?g|png|webp|gif|bmp|heic|heif)$/i.test((f && f.name) || "");
+        });
+        const skipped = picked.length - imageFiles.length;
+        const remaining = Math.max(0, OWNER_PHOTO_MAX - pendingOwnerPhotos.length);
+        const use = imageFiles.slice(0, remaining);
+        const over = imageFiles.length - use.length;
+        if (use.length) {
+          document.getElementById("ownerPhotoBtnText").textContent = "사진 준비 중... (" + pendingOwnerPhotos.length + "/" + OWNER_PHOTO_MAX + ")";
+          for (const file of use) {
+            const dataUrl = await resizeOwnerPhoto(file);
+            if (dataUrl && pendingOwnerPhotos.length < OWNER_PHOTO_MAX) pendingOwnerPhotos.push(dataUrl);
+          }
+        }
+        const notes = [];
+        if (over > 0) {
+          notes.push(remaining > 0
+            ? "사진은 최대 " + OWNER_PHOTO_MAX + "장까지예요. " + OWNER_PHOTO_MAX + "장까지만 반영했어요."
+            : "사진은 최대 " + OWNER_PHOTO_MAX + "장까지예요. 이미 " + OWNER_PHOTO_MAX + "장이 선택되어 있어요.");
+        }
+        if (skipped > 0) notes.push("이미지가 아닌 항목 " + skipped + "개는 제외했어요.");
+        note.textContent = notes.join(" ");
+      } finally {
+        ownerPhotoBusy = false;
+        renderOwnerPhotoPreview();
+      }
     });
 
     document.getElementById("ownerSubmitBtn").addEventListener("click", async () => {
@@ -1849,59 +2401,88 @@
         return;
       }
 
-      let serverStoreId = "";
-      if ((window.COUPON_API_URL || "").trim()) {
-        const res = await postToServer({
-          action: "registerStore",
-          cat, name, benefit, expiry, addr, phone, pin,
-          quota: limit,
-          consult: spaceInterest,
-          marketing: consent
-        });
-        if (!res || !res.ok) {
-          err.textContent = (res && res.error) || "등록 중 오류가 발생했습니다.";
-          return;
+      const submitBtn = document.getElementById("ownerSubmitBtn");
+      if (submitBtn.disabled) return;
+      submitBtn.disabled = true;
+      submitBtn.textContent = pendingOwnerPhotos.length ? "사진 업로드 중..." : "등록 중...";
+      try {
+        const photoPayload = pendingOwnerPhotos.slice();
+        let serverStoreId = "";
+        let savedPhotos = [];
+        let photosFailed = 0;
+        if ((window.COUPON_API_URL || "").trim()) {
+          const res = await postToServer({
+            action: "registerStore",
+            cat, name, benefit, expiry, addr, phone, pin,
+            quota: limit,
+            consult: spaceInterest,
+            marketing: consent,
+            photos: photoPayload
+          });
+          if (!res || !res.ok) {
+            err.textContent = (res && res.error) || "등록 중 오류가 발생했습니다.";
+            return;
+          }
+          serverStoreId = res.storeId || "";
+          savedPhotos = Array.isArray(res.photos) ? res.photos : [];
+          photosFailed = Number(res.photosFailed || 0);
+          await syncFromServer();
         }
-        serverStoreId = res.storeId || "";
-        await syncFromServer();
+
+        const id = serverStoreId || ("owner_" + Date.now());
+        // 서버 등록이면 URL 목록만, 로컬 전용 모드면 압축한 사진(data URL)을 저장한다
+        const localPhotos = serverStoreId ? savedPhotos : photoPayload;
+        const storeRecord = {
+          id, cat, name, benefit, addr, expiry, pin, limit,
+          photo: localPhotos[0] || "",
+          photos: localPhotos,
+          phoneNorm: normPhone,
+          createdDate: getTodayStr(),
+          ts: Date.now()
+        };
+        try {
+          localStorage.setItem("gajwa_store_" + id, JSON.stringify(storeRecord));
+        } catch (quotaErr) {
+          // 저장 공간이 모자라면 사진만 빼고 가게 정보는 남긴다
+          localStorage.setItem("gajwa_store_" + id, JSON.stringify({ ...storeRecord, photo: "", photos: [] }));
+        }
+        localStorage.setItem("gajwa_lead_owner_" + Date.now(), JSON.stringify({
+          type: "사장님",
+          storeId: id,
+          name,
+          addr,
+          phone,
+          pin,
+          limit,
+          consent,
+          spaceInterest,
+          ts: Date.now()
+        }));
+
+        document.getElementById("ownerStore").value = "";
+        document.getElementById("ownerBenefit").value = "";
+        document.getElementById("ownerAddr").value = "";
+        document.getElementById("ownerPhone").value = "";
+        document.getElementById("ownerPinSet").value = "";
+        document.getElementById("ownerLimit").value = "";
+        document.getElementById("ownerPhoto").value = "";
+        document.getElementById("ownerPhotoNote").textContent = "";
+        pendingOwnerPhotos = [];
+        renderOwnerPhotoPreview();
+        document.getElementById("ownerMarketing").checked = false;
+        document.getElementById("ownerSpaceInterest").checked = false;
+
+        let doneMsg = "등록 완료! '학생 쿠폰' 탭과 '모인 DB 보기'에서 바로 확인해 보세요.";
+        if (savedPhotos.length) doneMsg = "등록 완료! 사진 " + savedPhotos.length + "장도 함께 올라갔어요. '학생 쿠폰' 탭에서 확인해 보세요.";
+        if (photosFailed > 0) doneMsg += " (사진 " + photosFailed + "장은 형식/용량 문제로 빠졌어요)";
+        ok.textContent = doneMsg;
+        ok.classList.remove("hidden");
+        renderCoupons();
+        renderDb();
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "무료 홍보 등록하기";
       }
-
-      const id = serverStoreId || ("owner_" + Date.now());
-      localStorage.setItem("gajwa_store_" + id, JSON.stringify({
-        id, cat, name, benefit, addr, expiry, pin, limit,
-        photo: pendingOwnerPhoto,
-        phoneNorm: normPhone,
-        createdDate: getTodayStr(),
-        ts: Date.now()
-      }));
-      localStorage.setItem("gajwa_lead_owner_" + Date.now(), JSON.stringify({
-        type: "사장님",
-        storeId: id,
-        name,
-        addr,
-        phone,
-        pin,
-        limit,
-        consent,
-        spaceInterest,
-        ts: Date.now()
-      }));
-
-      document.getElementById("ownerStore").value = "";
-      document.getElementById("ownerBenefit").value = "";
-      document.getElementById("ownerAddr").value = "";
-      document.getElementById("ownerPhone").value = "";
-      document.getElementById("ownerPinSet").value = "";
-      document.getElementById("ownerLimit").value = "";
-      document.getElementById("ownerPhoto").value = "";
-      pendingOwnerPhoto = "";
-      document.getElementById("ownerMarketing").checked = false;
-      document.getElementById("ownerSpaceInterest").checked = false;
-
-      ok.textContent = "등록 완료! '학생 쿠폰' 탭과 '모인 DB 보기'에서 바로 확인해 보세요.";
-      ok.classList.remove("hidden");
-      renderCoupons();
-      renderDb();
     });
 
     function renderDb() {
